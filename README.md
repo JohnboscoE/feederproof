@@ -10,6 +10,8 @@ Built for the 2026 Bittensor Global Hackathon, Track 3 (Build with Bittensor Sub
 
 ![The picture is read by a vision model and by offline OCR, checked, then tested against the 20-hour rule](docs/architecture.png)
 
+Dashed boxes are planned and not built yet. The Chutes step is built but has not had a real run.
+
 1. **Find the table.** Code finds the rows and columns in the picture and reads the colour of each average.
 2. **Read it twice.** A vision model reads every row. Offline OCR reads it separately.
 3. **Settle each figure.** If the two disagree, the figure is held for a person. An average must also fit a whole number of hours over the month, match its colour, and fit the visible days.
