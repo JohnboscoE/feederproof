@@ -1,0 +1,10 @@
+node_modules/
+.env
+data/cache/
+data/strips/
+*.log
+
+# Working notes and agent instructions stay on the laptop
+AGENTS.md
+CLAUDE.md
+notes/

@@ -1,0 +1,28 @@
+{
+  "name": "feederproof",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Checks the hours EEDC publishes for each Band A feeder against the 20-hour rule",
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "read": "tsx src/cli.ts read",
+    "score": "tsx src/cli.ts score",
+    "feeder": "tsx src/cli.ts feeder"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "sharp": "^0.35.6",
+    "tesseract.js": "^7.0.0",
+    "tsx": "^4.23.16"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,60 @@
+# Feederproof
+
+**EEDC publishes how many hours of light each Band A feeder got, but only as a picture. Feederproof turns that picture into figures you can search and check against the 20-hour rule.**
+
+In EEDC's table for 1 to 21 December 2026, 88 of the 130 Band A feeders averaged under 20 hours a day, and 79 averaged under 18. A good average can also hide bad days: UNN 11KV averaged 20.57 hours and shows green, but had 14, 11 and 14 hours on 18, 19 and 20 December.
+
+Built for the 2026 Bittensor Global Hackathon, Track 3 (Build with Bittensor Subnets).
+
+## How it works
+
+![The picture is read by a vision model and by offline OCR, checked, then tested against the 20-hour rule](docs/architecture.png)
+
+1. **Find the table.** Code finds the rows and columns in the picture and reads the colour of each average.
+2. **Read it twice.** A vision model reads every row. Offline OCR reads it separately.
+3. **Settle each figure.** If the two disagree, the figure is held for a person. An average must also fit a whole number of hours over the month, match its colour, and fit the visible days.
+4. **Apply the rule.** Plain code counts runs of days under 20 hours. No AI is involved in this step.
+
+## What works today
+
+Every scored run is listed in [docs/results.md](docs/results.md).
+
+| Part | State |
+|---|---|
+| Finding the table: 135 rows, all 135 colours match | Works on the 22 December picture |
+| Offline OCR | 588 of 675 figures right, 87 held, 0 wrong, on the 22 December picture |
+| Rule check | Works, tested on real Ikeja Electric and EEDC figures |
+| Vision model step | Built and tested against a pretend model. **Not yet run on a real one** |
+| Chutes (subnet 64) as the reader | Not yet run |
+| Forecast (Numinous, subnet 6) | Not built |
+| Evidence store (Hippius, subnet 75) | Not built |
+| Web app | Not built |
+
+## Run it
+
+You need Node 20.12 or newer.
+
+```bash
+npm install
+npm test
+npm run read -- fixtures/eedc-2026-12-22.jpg --last-day 2026-12-21 --ocr-only
+npm run score -- data/2026-12-21.ocr.json fixtures/eedc-2026-12-22.key.csv
+npm run feeder -- data/2026-12-21.ocr.json "UNN 11KV"
+```
+
+`read` takes a minute or two and needs no key. To add the vision model, copy `.env.example` to `.env`, fill in a key, and leave out `--ocr-only`.
+
+## Limits
+
+- It repeats what EEDC published. It does not measure supply, and it never says a customer is owed money.
+- The OCR and table finder were tuned on one picture. Other days are not tested yet.
+- When OCR is unsure of a day figure, a wrong reading from the model would be accepted. Comparing with the next day's picture will close this gap.
+- MainPower feeders are in Enugu State, which has its own regulator, so the national rules may not apply there.
+- It never uses EEDC's compensation files, which appear to list individual customers.
+
+## Sources
+
+- [EEDC Band A feeder availability](https://enugudisco.com/index.php/feeder-compliance/band-a-feeder-availability), updated 22 December 2026
+- [NERC's April 2025 order for EEDC](https://nerc.gov.ng/wp-content/uploads/2025/04/EEDC-MYTO-APR-2025.pdf)
+- [Ikeja Electric public notices](https://www.ikejaelectric.com/public-notice-609/), used as test data
+- The answer key in `fixtures/` was typed from the picture. OCR agrees with 588 of its 675 figures. The other 87 have not been checked a second time.
