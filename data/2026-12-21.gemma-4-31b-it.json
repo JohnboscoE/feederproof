@@ -1,0 +1,5279 @@
+{
+ "company": "EEDC",
+ "picture": "eedc-2026-12-22.jpg",
+ "sha256": "ad60feee81cc59a696122288bbf8854584a40c767383cf91906f5ef12fd6bebe",
+ "readBy": "gemma-4-31b-it at generativelanguage.googleapis.com",
+ "dates": [
+  "2026-12-18",
+  "2026-12-19",
+  "2026-12-20",
+  "2026-12-21"
+ ],
+ "rows": [
+  {
+   "sn": 1,
+   "name": "ABAKALIKI TR3, 15MVA 33KV/11KV",
+   "subco": "EASTLAND",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 23,
+     "how": "both agree",
+     "model": 23,
+     "ocr": 23
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 23.29,
+    "how": "both agree",
+    "model": 23.29,
+    "ocr": 23.29
+   }
+  },
+  {
+   "sn": 2,
+   "name": "ABAKALIKI TR4, 15MVA 33KV/11KV",
+   "subco": "EASTLAND",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 21,
+     "how": "both agree",
+     "model": 21,
+     "ocr": 21
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 23.14,
+    "how": "both agree",
+    "model": 23.14,
+    "ocr": 23.14
+   }
+  },
+  {
+   "sn": 3,
+   "name": "INDUSTRIAL ABAKALIKI 11KV",
+   "subco": "EASTLAND",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 13,
+     "how": "both agree",
+     "model": 13,
+     "ocr": 13
+    },
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 21,
+     "how": "both agree",
+     "model": 21,
+     "ocr": 21
+    },
+    {
+     "value": 11,
+     "how": "both agree",
+     "model": 11,
+     "ocr": 11
+    }
+   ],
+   "avg": {
+    "value": 12.29,
+    "how": "model only",
+    "model": 12.29,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 4,
+   "name": "ONUEBONYI 11KV",
+   "subco": "EASTLAND",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 15,
+     "how": "both agree",
+     "model": 15,
+     "ocr": 15
+    },
+    {
+     "value": 13,
+     "how": "both agree",
+     "model": 13,
+     "ocr": 13
+    },
+    {
+     "value": 11,
+     "how": "both agree",
+     "model": 11,
+     "ocr": 11
+    },
+    {
+     "value": 12,
+     "how": "both agree",
+     "model": 12,
+     "ocr": 12
+    }
+   ],
+   "avg": {
+    "value": 11.05,
+    "how": "model only",
+    "model": 11.05,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 5,
+   "name": "TOWNSHIP ABAKALIKI 11KV",
+   "subco": "EASTLAND",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 13,
+     "how": "both agree",
+     "model": 13,
+     "ocr": 13
+    },
+    {
+     "value": 15,
+     "how": "both agree",
+     "model": 15,
+     "ocr": 15
+    },
+    {
+     "value": 8,
+     "how": "both agree",
+     "model": 8,
+     "ocr": 8
+    },
+    {
+     "value": 11,
+     "how": "both agree",
+     "model": 11,
+     "ocr": 11
+    }
+   ],
+   "avg": {
+    "value": 12.43,
+    "how": "model only",
+    "model": 12.43,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 6,
+   "name": "UDEMEZUE 11KV",
+   "subco": "EASTLAND",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    },
+    {
+     "value": 13,
+     "how": "both agree",
+     "model": 13,
+     "ocr": 13
+    },
+    {
+     "value": 15,
+     "how": "both agree",
+     "model": 15,
+     "ocr": 15
+    }
+   ],
+   "avg": {
+    "value": 13.1,
+    "how": "model only",
+    "model": 13.1,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 7,
+   "name": "NEW GOVERNMENT HOUSE 11KV",
+   "subco": "EASTLAND",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 13,
+     "how": "both agree",
+     "model": 13,
+     "ocr": 13
+    }
+   ],
+   "avg": {
+    "value": 14.81,
+    "how": "model only",
+    "model": 14.81,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 8,
+   "name": "AFIKPO 33KV",
+   "subco": "EASTLAND",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 22.9,
+    "how": "model only",
+    "model": 22.9,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 9,
+   "name": "AZUIYIOKWU 2, 11KV",
+   "subco": "EASTLAND",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 15,
+     "how": "both agree",
+     "model": 15,
+     "ocr": 15
+    },
+    {
+     "value": 13,
+     "how": "both agree",
+     "model": 13,
+     "ocr": 13
+    },
+    {
+     "value": 12,
+     "how": "both agree",
+     "model": 12,
+     "ocr": 12
+    },
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    }
+   ],
+   "avg": {
+    "value": 12.24,
+    "how": "model only",
+    "model": 12.24,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 10,
+   "name": "AZUIYIOKWU 11KV",
+   "subco": "EASTLAND",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 13,
+     "how": "both agree",
+     "model": 13,
+     "ocr": 13
+    },
+    {
+     "value": 15,
+     "how": "both agree",
+     "model": 15,
+     "ocr": 15
+    },
+    {
+     "value": 11,
+     "how": "both agree",
+     "model": 11,
+     "ocr": 11
+    },
+    {
+     "value": 13,
+     "how": "both agree",
+     "model": 13,
+     "ocr": 13
+    }
+   ],
+   "avg": {
+    "value": 11.24,
+    "how": "model only",
+    "model": 11.24,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 11,
+   "name": "UNIZIK 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 9,
+     "how": "both agree",
+     "model": 9,
+     "ocr": 9
+    },
+    {
+     "value": 9,
+     "how": "both agree",
+     "model": 9,
+     "ocr": 9
+    },
+    {
+     "value": 8,
+     "how": "both agree",
+     "model": 8,
+     "ocr": 8
+    },
+    {
+     "value": 11,
+     "how": "both agree",
+     "model": 11,
+     "ocr": 11
+    }
+   ],
+   "avg": {
+    "value": 9.38,
+    "how": "model only",
+    "model": 9.38,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 12,
+   "name": "SECRETARIAT 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 8,
+     "how": "both agree",
+     "model": 8,
+     "ocr": 8
+    },
+    {
+     "value": 8,
+     "how": "both agree",
+     "model": 8,
+     "ocr": 8
+    },
+    {
+     "value": 6,
+     "how": "both agree",
+     "model": 6,
+     "ocr": 6
+    },
+    {
+     "value": 7,
+     "how": "both agree",
+     "model": 7,
+     "ocr": 7
+    }
+   ],
+   "avg": {
+    "value": 6.71,
+    "how": "model only",
+    "model": 6.71,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 13,
+   "name": "AGU AWKA 33KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 23.29,
+    "how": "both agree",
+    "model": 23.29,
+    "ocr": 23.29
+   }
+  },
+  {
+   "sn": 14,
+   "name": "ENUGU-UKWU 33KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 22,
+     "how": "both agree",
+     "model": 22,
+     "ocr": 22
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 22,
+     "how": "both agree",
+     "model": 22,
+     "ocr": 22
+    }
+   ],
+   "avg": {
+    "value": 21.43,
+    "how": "both agree",
+    "model": 21.43,
+    "ocr": 21.43
+   }
+  },
+  {
+   "sn": 15,
+   "name": "IFITE 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 8,
+     "how": "both agree",
+     "model": 8,
+     "ocr": 8
+    },
+    {
+     "value": 8,
+     "how": "both agree",
+     "model": 8,
+     "ocr": 8
+    },
+    {
+     "value": 6,
+     "how": "both agree",
+     "model": 6,
+     "ocr": 6
+    },
+    {
+     "value": 7,
+     "how": "both agree",
+     "model": 7,
+     "ocr": 7
+    }
+   ],
+   "avg": {
+    "value": 6.62,
+    "how": "model only",
+    "model": 6.62,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 16,
+   "name": "ENUGU AGIDI 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 7,
+     "how": "both agree",
+     "model": 7,
+     "ocr": 7
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    }
+   ],
+   "avg": {
+    "value": 12.19,
+    "how": "model only",
+    "model": 12.19,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 17,
+   "name": "INDUSTRIAL AWKA 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 8,
+     "how": "both agree",
+     "model": 8,
+     "ocr": 8
+    },
+    {
+     "value": 7,
+     "how": "both agree",
+     "model": 7,
+     "ocr": 7
+    },
+    {
+     "value": 6,
+     "how": "both agree",
+     "model": 6,
+     "ocr": 6
+    },
+    {
+     "value": 5,
+     "how": "both agree",
+     "model": 5,
+     "ocr": 5
+    }
+   ],
+   "avg": {
+    "value": 6,
+    "how": "model only",
+    "model": 6,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 18,
+   "name": "AWKA MILLENNIUM CITY 33KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 22.62,
+    "how": "both agree",
+    "model": 22.62,
+    "ocr": 22.62
+   }
+  },
+  {
+   "sn": 19,
+   "name": "AWKA MAIN 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 15,
+     "how": "both agree",
+     "model": 15,
+     "ocr": 15
+    }
+   ],
+   "avg": {
+    "value": 14.38,
+    "how": "model only",
+    "model": 14.38,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 20,
+   "name": "NIBO TR2 15MVA, 33/11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 23.29,
+    "how": "both agree",
+    "model": 23.29,
+    "ocr": 23.29
+   }
+  },
+  {
+   "sn": 21,
+   "name": "UDOKA 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 12,
+     "how": "both agree",
+     "model": 12,
+     "ocr": 12
+    },
+    {
+     "value": 9,
+     "how": "both agree",
+     "model": 9,
+     "ocr": 9
+    },
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    }
+   ],
+   "avg": {
+    "value": 11.33,
+    "how": "model only",
+    "model": 11.33,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 22,
+   "name": "NIBO TR4 15MVA, 33/11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 23.29,
+    "how": "both agree",
+    "model": 23.29,
+    "ocr": 23.29
+   }
+  },
+  {
+   "sn": 23,
+   "name": "MGBEMENA 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 11,
+     "how": "model only",
+     "model": 11,
+     "ocr": null
+    },
+    {
+     "value": 9,
+     "how": "both agree",
+     "model": 9,
+     "ocr": 9
+    },
+    {
+     "value": 7,
+     "how": "both agree",
+     "model": 7,
+     "ocr": 7
+    },
+    {
+     "value": 7,
+     "how": "both agree",
+     "model": 7,
+     "ocr": 7
+    }
+   ],
+   "avg": {
+    "value": 9.76,
+    "how": "model only",
+    "model": 9.76,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 24,
+   "name": "JUDDY BOLEMA 33KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 17,
+     "how": "both agree",
+     "model": 17,
+     "ocr": 17
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 22,
+    "how": "both agree",
+    "model": 22,
+    "ocr": 22
+   }
+  },
+  {
+   "sn": 25,
+   "name": "UGWUAGBA 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 12,
+     "how": "both agree",
+     "model": 12,
+     "ocr": 12
+    },
+    {
+     "value": 9,
+     "how": "both agree",
+     "model": 9,
+     "ocr": 9
+    },
+    {
+     "value": 8,
+     "how": "both agree",
+     "model": 8,
+     "ocr": 8
+    },
+    {
+     "value": 7,
+     "how": "both agree",
+     "model": 7,
+     "ocr": 7
+    }
+   ],
+   "avg": {
+    "value": 8.9,
+    "how": "model only",
+    "model": 8.9,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 26,
+   "name": "EZEIWEKA 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 15,
+     "how": "both agree",
+     "model": 15,
+     "ocr": 15
+    },
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    },
+    {
+     "value": 8,
+     "how": "both agree",
+     "model": 8,
+     "ocr": 8
+    },
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    }
+   ],
+   "avg": {
+    "value": 15.95,
+    "how": "model only",
+    "model": 15.95,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 27,
+   "name": "AWADA 2, 33KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 17,
+     "how": "both agree",
+     "model": 17,
+     "ocr": 17
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 23,
+    "how": "both agree",
+    "model": 23,
+    "ocr": 23
+   }
+  },
+  {
+   "sn": 28,
+   "name": "AWADA 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 7,
+     "how": "both agree",
+     "model": 7,
+     "ocr": 7
+    },
+    {
+     "value": 5,
+     "how": "both agree",
+     "model": 5,
+     "ocr": 5
+    },
+    {
+     "value": 9,
+     "how": "both agree",
+     "model": 9,
+     "ocr": 9
+    },
+    {
+     "value": 9,
+     "how": "both agree",
+     "model": 9,
+     "ocr": 9
+    }
+   ],
+   "avg": {
+    "value": 9.14,
+    "how": "model only",
+    "model": 9.14,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 29,
+   "name": "NICCUS 33KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 11,
+     "how": "both agree",
+     "model": 11,
+     "ocr": 11
+    },
+    {
+     "value": 13,
+     "how": "both agree",
+     "model": 13,
+     "ocr": 13
+    },
+    {
+     "value": 15,
+     "how": "both agree",
+     "model": 15,
+     "ocr": 15
+    },
+    {
+     "value": 17,
+     "how": "both agree",
+     "model": 17,
+     "ocr": 17
+    }
+   ],
+   "avg": {
+    "value": 13.81,
+    "how": "model only",
+    "model": 13.81,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 30,
+   "name": "NWAZIKI 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 13,
+     "how": "both agree",
+     "model": 13,
+     "ocr": 13
+    },
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 15,
+     "how": "both agree",
+     "model": 15,
+     "ocr": 15
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    }
+   ],
+   "avg": {
+    "value": 14.29,
+    "how": "model only",
+    "model": 14.29,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 31,
+   "name": "INTERFACT 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 23.19,
+    "how": "both agree",
+    "model": 23.19,
+    "ocr": 23.19
+   }
+  },
+  {
+   "sn": 32,
+   "name": "GCM 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "yellow",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 0,
+     "how": "both agree",
+     "model": 0,
+     "ocr": 0
+    },
+    {
+     "value": 0,
+     "how": "model only",
+     "model": 0,
+     "ocr": null
+    }
+   ],
+   "avg": {
+    "value": 19.33,
+    "how": "both agree",
+    "model": 19.33,
+    "ocr": 19.33
+   }
+  },
+  {
+   "sn": 33,
+   "name": "BRIDGE HEAD 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    },
+    {
+     "value": 13,
+     "how": "both agree",
+     "model": 13,
+     "ocr": 13
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 20.95,
+    "how": "both agree",
+    "model": 20.95,
+    "ocr": 20.95
+   }
+  },
+  {
+   "sn": 34,
+   "name": "DOZZY 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 21.43,
+    "how": "both agree",
+    "model": 21.43,
+    "ocr": 21.43
+   }
+  },
+  {
+   "sn": 35,
+   "name": "IUNT 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    },
+    {
+     "value": 15,
+     "how": "both agree",
+     "model": 15,
+     "ocr": 15
+    },
+    {
+     "value": 11,
+     "how": "model only",
+     "model": 11,
+     "ocr": null
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    }
+   ],
+   "avg": {
+    "value": 16.86,
+    "how": "model only",
+    "model": 16.86,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 36,
+   "name": "ATANI 33KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 21,
+    "how": "both agree",
+    "model": 21,
+    "ocr": 21
+   }
+  },
+  {
+   "sn": 37,
+   "name": "GCM 15MVA, 33/11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 23.29,
+    "how": "both agree",
+    "model": 23.29,
+    "ocr": 23.29
+   }
+  },
+  {
+   "sn": 38,
+   "name": "GOLDEN OIL 33KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 23.1,
+    "how": "both agree",
+    "model": 23.1,
+    "ocr": 23.1
+   }
+  },
+  {
+   "sn": 39,
+   "name": "E-AMOBI 33KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 23,
+    "how": "both agree",
+    "model": 23,
+    "ocr": 23
+   }
+  },
+  {
+   "sn": 40,
+   "name": "HARBOUR INDUSTRIAL 33KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 13,
+     "how": "both agree",
+     "model": 13,
+     "ocr": 13
+    },
+    {
+     "value": 17,
+     "how": "both agree",
+     "model": 17,
+     "ocr": 17
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    },
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    }
+   ],
+   "avg": {
+    "value": 16.1,
+    "how": "model only",
+    "model": 16.1,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 41,
+   "name": "WHARF 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 5,
+     "how": "both agree",
+     "model": 5,
+     "ocr": 5
+    },
+    {
+     "value": 6,
+     "how": "both agree",
+     "model": 6,
+     "ocr": 6
+    },
+    {
+     "value": 4,
+     "how": "both agree",
+     "model": 4,
+     "ocr": 4
+    },
+    {
+     "value": 5,
+     "how": "both agree",
+     "model": 5,
+     "ocr": 5
+    }
+   ],
+   "avg": {
+    "value": 6.62,
+    "how": "model only",
+    "model": 6.62,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 42,
+   "name": "ATANI WATER WORKS 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 6,
+     "how": "both agree",
+     "model": 6,
+     "ocr": 6
+    },
+    {
+     "value": 9,
+     "how": "both agree",
+     "model": 9,
+     "ocr": 9
+    },
+    {
+     "value": 6,
+     "how": "both agree",
+     "model": 6,
+     "ocr": 6
+    },
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    }
+   ],
+   "avg": {
+    "value": 6.1,
+    "how": "model only",
+    "model": 6.1,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 43,
+   "name": "PREMIER 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 5,
+     "how": "both agree",
+     "model": 5,
+     "ocr": 5
+    },
+    {
+     "value": 6,
+     "how": "both agree",
+     "model": 6,
+     "ocr": 6
+    },
+    {
+     "value": 7,
+     "how": "both agree",
+     "model": 7,
+     "ocr": 7
+    },
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    }
+   ],
+   "avg": {
+    "value": 7,
+    "how": "model only",
+    "model": 7,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 44,
+   "name": "IYIOWA 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 5,
+     "how": "both agree",
+     "model": 5,
+     "ocr": 5
+    },
+    {
+     "value": 9,
+     "how": "both agree",
+     "model": 9,
+     "ocr": 9
+    },
+    {
+     "value": 5,
+     "how": "both agree",
+     "model": 5,
+     "ocr": 5
+    },
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    }
+   ],
+   "avg": {
+    "value": 4.62,
+    "how": "model only",
+    "model": 4.62,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 45,
+   "name": "PPI 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 15,
+     "how": "both agree",
+     "model": 15,
+     "ocr": 15
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 21.38,
+    "how": "both agree",
+    "model": 21.38,
+    "ocr": 21.38
+   }
+  },
+  {
+   "sn": 46,
+   "name": "AIRPORT OGIDI 33KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 22.71,
+    "how": "both agree",
+    "model": 22.71,
+    "ocr": 22.71
+   }
+  },
+  {
+   "sn": 47,
+   "name": "ARMY BARRACKS 33KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 9,
+     "how": "both agree",
+     "model": 9,
+     "ocr": 9
+    },
+    {
+     "value": 11,
+     "how": "both agree",
+     "model": 11,
+     "ocr": 11
+    },
+    {
+     "value": 8,
+     "how": "both agree",
+     "model": 8,
+     "ocr": 8
+    },
+    {
+     "value": 22,
+     "how": "both agree",
+     "model": 22,
+     "ocr": 22
+    }
+   ],
+   "avg": {
+    "value": 13.1,
+    "how": "model only",
+    "model": 13.1,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 48,
+   "name": "CANTONMENT 33KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    }
+   ],
+   "avg": {
+    "value": 16.62,
+    "how": "model only",
+    "model": 16.62,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 49,
+   "name": "OGIDI 33KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    },
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    },
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    }
+   ],
+   "avg": {
+    "value": 15.62,
+    "how": "model only",
+    "model": 15.62,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 50,
+   "name": "ALBEN 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    },
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    },
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    }
+   ],
+   "avg": {
+    "value": 15.57,
+    "how": "model only",
+    "model": 15.57,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 51,
+   "name": "NEDU GLOBAL 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    },
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    },
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    }
+   ],
+   "avg": {
+    "value": 15.48,
+    "how": "model only",
+    "model": 15.48,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 52,
+   "name": "ARMY BARRACKS OGIDI 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": false,
+   "colour": "red",
+   "days": [
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 17,
+     "how": "both agree",
+     "model": 17,
+     "ocr": 17
+    }
+   ],
+   "avg": {
+    "value": 15,
+    "how": "model only",
+    "model": 15,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 53,
+   "name": "MINAJ 2, 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 8,
+     "how": "both agree",
+     "model": 8,
+     "ocr": 8
+    },
+    {
+     "value": 8,
+     "how": "both agree",
+     "model": 8,
+     "ocr": 8
+    },
+    {
+     "value": 7,
+     "how": "both agree",
+     "model": 7,
+     "ocr": 7
+    },
+    {
+     "value": 9,
+     "how": "both agree",
+     "model": 9,
+     "ocr": 9
+    }
+   ],
+   "avg": {
+    "value": 8.57,
+    "how": "model only",
+    "model": 8.57,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 54,
+   "name": "WOLIWO 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 13,
+     "how": "both agree",
+     "model": 13,
+     "ocr": 13
+    },
+    {
+     "value": 11,
+     "how": "both agree",
+     "model": 11,
+     "ocr": 11
+    },
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    },
+    {
+     "value": 11,
+     "how": "both agree",
+     "model": 11,
+     "ocr": 11
+    }
+   ],
+   "avg": {
+    "value": 12.14,
+    "how": "model only",
+    "model": 12.14,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 55,
+   "name": "IWEKA 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 6,
+     "how": "both agree",
+     "model": 6,
+     "ocr": 6
+    },
+    {
+     "value": 6,
+     "how": "both agree",
+     "model": 6,
+     "ocr": 6
+    },
+    {
+     "value": 6,
+     "how": "both agree",
+     "model": 6,
+     "ocr": 6
+    },
+    {
+     "value": 12,
+     "how": "both agree",
+     "model": 12,
+     "ocr": 12
+    }
+   ],
+   "avg": {
+    "value": 6.52,
+    "how": "model only",
+    "model": 6.52,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 56,
+   "name": "3-3, 33KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    },
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    },
+    {
+     "value": 15,
+     "how": "both agree",
+     "model": 15,
+     "ocr": 15
+    }
+   ],
+   "avg": {
+    "value": 12.38,
+    "how": "model only",
+    "model": 12.38,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 57,
+   "name": "HOUSING 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 4,
+     "how": "both agree",
+     "model": 4,
+     "ocr": 4
+    },
+    {
+     "value": 4,
+     "how": "both agree",
+     "model": 4,
+     "ocr": 4
+    },
+    {
+     "value": 0,
+     "how": "both agree",
+     "model": 0,
+     "ocr": 0
+    },
+    {
+     "value": 9,
+     "how": "both agree",
+     "model": 9,
+     "ocr": 9
+    }
+   ],
+   "avg": {
+    "value": 4.95,
+    "how": "model only",
+    "model": 4.95,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 58,
+   "name": "KINGSWAY LINE 2, 33KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 13,
+     "how": "both agree",
+     "model": 13,
+     "ocr": 13
+    },
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    }
+   ],
+   "avg": {
+    "value": 13.19,
+    "how": "model only",
+    "model": 13.19,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 59,
+   "name": "THINKERS CORNER 33KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 13,
+     "how": "both agree",
+     "model": 13,
+     "ocr": 13
+    },
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 15,
+     "how": "both agree",
+     "model": 15,
+     "ocr": 15
+    }
+   ],
+   "avg": {
+    "value": 14.19,
+    "how": "model only",
+    "model": 14.19,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 60,
+   "name": "TRANS EKULU 33KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 21,
+     "how": "both agree",
+     "model": 21,
+     "ocr": 21
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    }
+   ],
+   "avg": {
+    "value": 17.52,
+    "how": "model only",
+    "model": 17.52,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 61,
+   "name": "UGWOGO 33KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 17,
+     "how": "both agree",
+     "model": 17,
+     "ocr": 17
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    }
+   ],
+   "avg": {
+    "value": 16.48,
+    "how": "model only",
+    "model": 16.48,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 62,
+   "name": "EMENE INDUSTRIAL 2, 33KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 22.71,
+    "how": "both agree",
+    "model": 22.71,
+    "ocr": 22.71
+   }
+  },
+  {
+   "sn": 63,
+   "name": "NEW NNPC 33KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 17,
+     "how": "both agree",
+     "model": 17,
+     "ocr": 17
+    },
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    },
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    },
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    }
+   ],
+   "avg": {
+    "value": 15.52,
+    "how": "model only",
+    "model": 15.52,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 64,
+   "name": "EMENE INDUSTRIAL 1, 33KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 21,
+     "how": "both agree",
+     "model": 21,
+     "ocr": 21
+    },
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    }
+   ],
+   "avg": {
+    "value": 15.76,
+    "how": "model only",
+    "model": 15.76,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 65,
+   "name": "EMENE 3, 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 15,
+     "how": "both agree",
+     "model": 15,
+     "ocr": 15
+    },
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    },
+    {
+     "value": 17,
+     "how": "both agree",
+     "model": 17,
+     "ocr": 17
+    }
+   ],
+   "avg": {
+    "value": 13.81,
+    "how": "model only",
+    "model": 13.81,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 66,
+   "name": "EMENE 2, 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    }
+   ],
+   "avg": {
+    "value": 13.86,
+    "how": "model only",
+    "model": 13.86,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 67,
+   "name": "NIKE LAKE 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 17,
+     "how": "both agree",
+     "model": 17,
+     "ocr": 17
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    }
+   ],
+   "avg": {
+    "value": 16.38,
+    "how": "model only",
+    "model": 16.38,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 68,
+   "name": "ABAKPA 1, 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 12,
+     "how": "both agree",
+     "model": 12,
+     "ocr": 12
+    },
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 13,
+     "how": "both agree",
+     "model": 13,
+     "ocr": 13
+    }
+   ],
+   "avg": {
+    "value": 11.71,
+    "how": "model only",
+    "model": 11.71,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 69,
+   "name": "EMENE 1, 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    },
+    {
+     "value": 13,
+     "how": "both agree",
+     "model": 13,
+     "ocr": 13
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    }
+   ],
+   "avg": {
+    "value": 12.71,
+    "how": "model only",
+    "model": 12.71,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 70,
+   "name": "ABAKPA 2, 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 12,
+     "how": "both agree",
+     "model": 12,
+     "ocr": 12
+    },
+    {
+     "value": 12,
+     "how": "both agree",
+     "model": 12,
+     "ocr": 12
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 13,
+     "how": "both agree",
+     "model": 13,
+     "ocr": 13
+    }
+   ],
+   "avg": {
+    "value": 12.24,
+    "how": "model only",
+    "model": 12.24,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 71,
+   "name": "ABAKPA 3, 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 15,
+     "how": "both agree",
+     "model": 15,
+     "ocr": 15
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 17,
+     "how": "both agree",
+     "model": 17,
+     "ocr": 17
+    },
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    }
+   ],
+   "avg": {
+    "value": 15,
+    "how": "model only",
+    "model": 15,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 72,
+   "name": "GARIKI EAST 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "yellow",
+   "days": [
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    },
+    {
+     "value": 23,
+     "how": "both agree",
+     "model": 23,
+     "ocr": 23
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    }
+   ],
+   "avg": {
+    "value": 18.67,
+    "how": "both agree",
+    "model": 18.67,
+    "ocr": 18.67
+   }
+  },
+  {
+   "sn": 73,
+   "name": "AMECHI 33KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 23,
+     "how": "both agree",
+     "model": 23,
+     "ocr": 23
+    },
+    {
+     "value": 23,
+     "how": "both agree",
+     "model": 23,
+     "ocr": 23
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 23,
+     "how": "both agree",
+     "model": 23,
+     "ocr": 23
+    }
+   ],
+   "avg": {
+    "value": 20.9,
+    "how": "both agree",
+    "model": 20.9,
+    "ocr": 20.9
+   }
+  },
+  {
+   "sn": 74,
+   "name": "ACHARA LAYOUT 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    },
+    {
+     "value": 21,
+     "how": "both agree",
+     "model": 21,
+     "ocr": 21
+    }
+   ],
+   "avg": {
+    "value": 16.76,
+    "how": "model only",
+    "model": 16.76,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 75,
+   "name": "UGWUAJI GARIKKI 33KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 21.95,
+    "how": "both agree",
+    "model": 21.95,
+    "ocr": 21.95
+   }
+  },
+  {
+   "sn": 76,
+   "name": "UNEC 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 4,
+     "how": "both agree",
+     "model": 4,
+     "ocr": 4
+    },
+    {
+     "value": 8,
+     "how": "both agree",
+     "model": 8,
+     "ocr": 8
+    },
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 12,
+     "how": "both agree",
+     "model": 12,
+     "ocr": 12
+    }
+   ],
+   "avg": {
+    "value": 8.9,
+    "how": "model only",
+    "model": 8.9,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 77,
+   "name": "SATELLITE 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 21,
+     "how": "both agree",
+     "model": 21,
+     "ocr": 21
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    },
+    {
+     "value": 17,
+     "how": "both agree",
+     "model": 17,
+     "ocr": 17
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    }
+   ],
+   "avg": {
+    "value": 17.05,
+    "how": "model only",
+    "model": 17.05,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 78,
+   "name": "ARMY AWKUNANAW 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 22,
+     "how": "both agree",
+     "model": 22,
+     "ocr": 22
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    }
+   ],
+   "avg": {
+    "value": 17.43,
+    "how": "model only",
+    "model": 17.43,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 79,
+   "name": "ITUKU OZALLA 33KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "yellow",
+   "days": [
+    {
+     "value": 22,
+     "how": "both agree",
+     "model": 22,
+     "ocr": 22
+    },
+    {
+     "value": 22,
+     "how": "both agree",
+     "model": 22,
+     "ocr": 22
+    },
+    {
+     "value": 23,
+     "how": "both agree",
+     "model": 23,
+     "ocr": 23
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 19.76,
+    "how": "both agree",
+    "model": 19.76,
+    "ocr": 19.76
+   }
+  },
+  {
+   "sn": 80,
+   "name": "TCN AUXILIARY 33KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 23.62,
+    "how": "both agree",
+    "model": 23.62,
+    "ocr": 23.62
+   }
+  },
+  {
+   "sn": 81,
+   "name": "NOWAS 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    },
+    {
+     "value": 7,
+     "how": "both agree",
+     "model": 7,
+     "ocr": 7
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 17,
+     "how": "both agree",
+     "model": 17,
+     "ocr": 17
+    }
+   ],
+   "avg": {
+    "value": 15.05,
+    "how": "model only",
+    "model": 15.05,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 82,
+   "name": "DHAMIJA 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 17,
+     "how": "both agree",
+     "model": 17,
+     "ocr": 17
+    },
+    {
+     "value": 17,
+     "how": "both agree",
+     "model": 17,
+     "ocr": 17
+    },
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    }
+   ],
+   "avg": {
+    "value": 16.43,
+    "how": "model only",
+    "model": 16.43,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 83,
+   "name": "PHASE 6, 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 15,
+     "how": "both agree",
+     "model": 15,
+     "ocr": 15
+    },
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    },
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    },
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    }
+   ],
+   "avg": {
+    "value": 15.38,
+    "how": "model only",
+    "model": 15.38,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 84,
+   "name": "9TH MILE INDUSTRIAL 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 13,
+     "how": "both agree",
+     "model": 13,
+     "ocr": 13
+    },
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    }
+   ],
+   "avg": {
+    "value": 10.48,
+    "how": "model only",
+    "model": 10.48,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 85,
+   "name": "COCA COLA 33KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 23,
+     "how": "both agree",
+     "model": 23,
+     "ocr": 23
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    }
+   ],
+   "avg": {
+    "value": 21.14,
+    "how": "both agree",
+    "model": 21.14,
+    "ocr": 21.14
+   }
+  },
+  {
+   "sn": 86,
+   "name": "UNN 33KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 23,
+     "how": "both agree",
+     "model": 23,
+     "ocr": 23
+    },
+    {
+     "value": 21,
+     "how": "both agree",
+     "model": 21,
+     "ocr": 21
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 22.86,
+    "how": "both agree",
+    "model": 22.86,
+    "ocr": 22.86
+   }
+  },
+  {
+   "sn": 87,
+   "name": "BASS 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 22,
+     "how": "both agree",
+     "model": 22,
+     "ocr": 22
+    },
+    {
+     "value": 21,
+     "how": "both agree",
+     "model": 21,
+     "ocr": 21
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    }
+   ],
+   "avg": {
+    "value": 21.52,
+    "how": "both agree",
+    "model": 21.52,
+    "ocr": 21.52
+   }
+  },
+  {
+   "sn": 88,
+   "name": "CAMPUS 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 22,
+     "how": "both agree",
+     "model": 22,
+     "ocr": 22
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    }
+   ],
+   "avg": {
+    "value": 21.52,
+    "how": "both agree",
+    "model": 21.52,
+    "ocr": 21.52
+   }
+  },
+  {
+   "sn": 89,
+   "name": "WILSON 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 23,
+     "how": "both agree",
+     "model": 23,
+     "ocr": 23
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 23,
+     "how": "both agree",
+     "model": 23,
+     "ocr": 23
+    }
+   ],
+   "avg": {
+    "value": 21.76,
+    "how": "both agree",
+    "model": 21.76,
+    "ocr": 21.76
+   }
+  },
+  {
+   "sn": 90,
+   "name": "UNN 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 11,
+     "how": "both agree",
+     "model": 11,
+     "ocr": 11
+    },
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 20.57,
+    "how": "both agree",
+    "model": 20.57,
+    "ocr": 20.57
+   }
+  },
+  {
+   "sn": 91,
+   "name": "ABAKALIKI ROAD 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 13,
+     "how": "both agree",
+     "model": 13,
+     "ocr": 13
+    },
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 12,
+     "how": "both agree",
+     "model": 12,
+     "ocr": 12
+    }
+   ],
+   "avg": {
+    "value": 12.19,
+    "how": "model only",
+    "model": 12.19,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 92,
+   "name": "POWER HOUSE 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    }
+   ],
+   "avg": {
+    "value": 21.57,
+    "how": "both agree",
+    "model": 21.57,
+    "ocr": 21.57
+   }
+  },
+  {
+   "sn": 93,
+   "name": "GOLF 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "yellow",
+   "days": [
+    {
+     "value": 22,
+     "how": "both agree",
+     "model": 22,
+     "ocr": 22
+    },
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    },
+    {
+     "value": 23,
+     "how": "both agree",
+     "model": 23,
+     "ocr": 23
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    }
+   ],
+   "avg": {
+    "value": 19.76,
+    "how": "both agree",
+    "model": 19.76,
+    "ocr": 19.76
+   }
+  },
+  {
+   "sn": 94,
+   "name": "ONITSHA ROAD 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "yellow",
+   "days": [
+    {
+     "value": 21,
+     "how": "both agree",
+     "model": 21,
+     "ocr": 21
+    },
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 17,
+     "how": "both agree",
+     "model": 17,
+     "ocr": 17
+    }
+   ],
+   "avg": {
+    "value": 19.52,
+    "how": "both agree",
+    "model": 19.52,
+    "ocr": 19.52
+   }
+  },
+  {
+   "sn": 95,
+   "name": "INDEPENDENCE LAYOUT 33KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    }
+   ],
+   "avg": {
+    "value": 16.14,
+    "how": "model only",
+    "model": 16.14,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 96,
+   "name": "KINGSWAY LINE 1, 33KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 17,
+     "how": "both agree",
+     "model": 17,
+     "ocr": 17
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 15,
+     "how": "both agree",
+     "model": 15,
+     "ocr": 15
+    }
+   ],
+   "avg": {
+    "value": 15.52,
+    "how": "model only",
+    "model": 15.52,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 97,
+   "name": "PRESIDENTIAL 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 11,
+     "how": "both agree",
+     "model": 11,
+     "ocr": 11
+    },
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    }
+   ],
+   "avg": {
+    "value": 11.71,
+    "how": "model only",
+    "model": 11.71,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 98,
+   "name": "NEW HAVEN 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 12,
+     "how": "both agree",
+     "model": 12,
+     "ocr": 12
+    },
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 11,
+     "how": "both agree",
+     "model": 11,
+     "ocr": 11
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    }
+   ],
+   "avg": {
+    "value": 10.48,
+    "how": "model only",
+    "model": 10.48,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 99,
+   "name": "GOVERNMENT HOUSE 33KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    },
+    {
+     "value": 22,
+     "how": "both agree",
+     "model": 22,
+     "ocr": 22
+    }
+   ],
+   "avg": {
+    "value": 17.1,
+    "how": "model only",
+    "model": 17.1,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 100,
+   "name": "CHIME AVENUE 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 8,
+     "how": "both agree",
+     "model": 8,
+     "ocr": 8
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    }
+   ],
+   "avg": {
+    "value": 16.29,
+    "how": "model only",
+    "model": 16.29,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 101,
+   "name": "NEW HAVEN 33KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 8,
+     "how": "both agree",
+     "model": 8,
+     "ocr": 8
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    }
+   ],
+   "avg": {
+    "value": 17.76,
+    "how": "model only",
+    "model": 17.76,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 102,
+   "name": "GRA ENUGU 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 12,
+     "how": "both agree",
+     "model": 12,
+     "ocr": 12
+    },
+    {
+     "value": 12,
+     "how": "both agree",
+     "model": 12,
+     "ocr": 12
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 13,
+     "how": "both agree",
+     "model": 13,
+     "ocr": 13
+    }
+   ],
+   "avg": {
+    "value": 12.24,
+    "how": "model only",
+    "model": 12.24,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 103,
+   "name": "OJI WATER WORKS 33KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "yellow",
+   "days": [
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    },
+    {
+     "value": 23,
+     "how": "both agree",
+     "model": 23,
+     "ocr": 23
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 17,
+     "how": "both agree",
+     "model": 17,
+     "ocr": 17
+    }
+   ],
+   "avg": {
+    "value": 19.81,
+    "how": "both agree",
+    "model": 19.81,
+    "ocr": 19.81
+   }
+  },
+  {
+   "sn": 104,
+   "name": "MARYLAND 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 12,
+     "how": "both agree",
+     "model": 12,
+     "ocr": 12
+    },
+    {
+     "value": 6,
+     "how": "both agree",
+     "model": 6,
+     "ocr": 6
+    },
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    },
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    }
+   ],
+   "avg": {
+    "value": 7.24,
+    "how": "model only",
+    "model": 7.24,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 105,
+   "name": "ARTISAN 11KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 11,
+     "how": "model only",
+     "model": 11,
+     "ocr": null
+    },
+    {
+     "value": 13,
+     "how": "both agree",
+     "model": 13,
+     "ocr": 13
+    },
+    {
+     "value": 12,
+     "how": "both agree",
+     "model": 12,
+     "ocr": 12
+    },
+    {
+     "value": 9,
+     "how": "both agree",
+     "model": 9,
+     "ocr": 9
+    }
+   ],
+   "avg": {
+    "value": 9.67,
+    "how": "model only",
+    "model": 9.67,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 106,
+   "name": "SUMAS UNIVERSITY 33KV",
+   "subco": "MAINPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    }
+   ],
+   "avg": {
+    "value": 22.48,
+    "how": "both agree",
+    "model": 22.48,
+    "ocr": 22.48
+   }
+  },
+  {
+   "sn": 107,
+   "name": "AFARA 33KV",
+   "subco": "NEWERA",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 21.33,
+    "how": "both agree",
+    "model": 21.33,
+    "ocr": 21.33
+   }
+  },
+  {
+   "sn": 108,
+   "name": "GOLDEN GUINEA 11KV",
+   "subco": "NEWERA",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 22.05,
+    "how": "both agree",
+    "model": 22.05,
+    "ocr": 22.05
+   }
+  },
+  {
+   "sn": 109,
+   "name": "UBAKALA 33KV",
+   "subco": "NEWERA",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 23,
+     "how": "both agree",
+     "model": 23,
+     "ocr": 23
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 23,
+     "how": "both agree",
+     "model": 23,
+     "ocr": 23
+    }
+   ],
+   "avg": {
+    "value": 21.67,
+    "how": "both agree",
+    "model": 21.67,
+    "ocr": 21.67
+   }
+  },
+  {
+   "sn": 110,
+   "name": "AZIKIWE ROAD 11KV",
+   "subco": "NEWERA",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    }
+   ],
+   "avg": {
+    "value": 14.95,
+    "how": "model only",
+    "model": 14.95,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 111,
+   "name": "CBN LEG UMUAHIA 33KV",
+   "subco": "NEWERA",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 20.62,
+    "how": "both agree",
+    "model": 20.62,
+    "ocr": 20.62
+   }
+  },
+  {
+   "sn": 112,
+   "name": "RESEARCH 11KV",
+   "subco": "NEWERA",
+   "bandA": true,
+   "colour": "yellow",
+   "days": [
+    {
+     "value": 23,
+     "how": "both agree",
+     "model": 23,
+     "ocr": 23
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 23,
+     "how": "both agree",
+     "model": 23,
+     "ocr": 23
+    }
+   ],
+   "avg": {
+    "value": 19.76,
+    "how": "both agree",
+    "model": 19.76,
+    "ocr": 19.76
+   }
+  },
+  {
+   "sn": 113,
+   "name": "OBOWO 33KV",
+   "subco": "NEWERA",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 23,
+     "how": "both agree",
+     "model": 23,
+     "ocr": 23
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 21.95,
+    "how": "both agree",
+    "model": 21.95,
+    "ocr": 21.95
+   }
+  },
+  {
+   "sn": 114,
+   "name": "NKWOEGWU 33KV",
+   "subco": "NEWERA",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 11,
+     "how": "both agree",
+     "model": 11,
+     "ocr": 11
+    }
+   ],
+   "avg": {
+    "value": 21.52,
+    "how": "both agree",
+    "model": 21.52,
+    "ocr": 21.52
+   }
+  },
+  {
+   "sn": 115,
+   "name": "GRA UMUAHIA 11KV",
+   "subco": "NEWERA",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 9,
+     "how": "both agree",
+     "model": 9,
+     "ocr": 9
+    },
+    {
+     "value": 8,
+     "how": "both agree",
+     "model": 8,
+     "ocr": 8
+    },
+    {
+     "value": 12,
+     "how": "both agree",
+     "model": 12,
+     "ocr": 12
+    },
+    {
+     "value": 15,
+     "how": "both agree",
+     "model": 15,
+     "ocr": 15
+    }
+   ],
+   "avg": {
+    "value": 15.76,
+    "how": "model only",
+    "model": 15.76,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 116,
+   "name": "TOWNSHIP UMUAHIA 11KV",
+   "subco": "NEWERA",
+   "bandA": false,
+   "colour": "red",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    }
+   ],
+   "avg": {
+    "value": 17.81,
+    "how": "model only",
+    "model": 17.81,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 117,
+   "name": "NTIGHA 33KV",
+   "subco": "NEWERA",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 23,
+     "how": "both agree",
+     "model": 23,
+     "ocr": 23
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 22.76,
+    "how": "both agree",
+    "model": 22.76,
+    "ocr": 22.76
+   }
+  },
+  {
+   "sn": 118,
+   "name": "OGUTA 33KV",
+   "subco": "TRANSPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 15,
+     "how": "both agree",
+     "model": 15,
+     "ocr": 15
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    },
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    }
+   ],
+   "avg": {
+    "value": 14.43,
+    "how": "model only",
+    "model": 14.43,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 119,
+   "name": "ALEX/ORJI 33KV",
+   "subco": "TRANSPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 13,
+     "how": "both agree",
+     "model": 13,
+     "ocr": 13
+    },
+    {
+     "value": 15,
+     "how": "both agree",
+     "model": 15,
+     "ocr": 15
+    }
+   ],
+   "avg": {
+    "value": 17.1,
+    "how": "model only",
+    "model": 17.1,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 120,
+   "name": "MBAISE 33KV",
+   "subco": "TRANSPOWER",
+   "bandA": false,
+   "colour": "red",
+   "days": [
+    {
+     "value": 17,
+     "how": "both agree",
+     "model": 17,
+     "ocr": 17
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    }
+   ],
+   "avg": {
+    "value": 17,
+    "how": "model only",
+    "model": 17,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 121,
+   "name": "NEW FUTO 33KV",
+   "subco": "TRANSPOWER",
+   "bandA": false,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 24,
+    "how": "both agree",
+    "model": 24,
+    "ocr": 24
+   }
+  },
+  {
+   "sn": 122,
+   "name": "CONCORD 11KV",
+   "subco": "TRANSPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    },
+    {
+     "value": 15,
+     "how": "both agree",
+     "model": 15,
+     "ocr": 15
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    },
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    }
+   ],
+   "avg": {
+    "value": 17.19,
+    "how": "model only",
+    "model": 17.19,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 123,
+   "name": "OBINZE 11KV",
+   "subco": "TRANSPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    },
+    {
+     "value": 17,
+     "how": "both agree",
+     "model": 17,
+     "ocr": 17
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    },
+    {
+     "value": 17,
+     "how": "both agree",
+     "model": 17,
+     "ocr": 17
+    }
+   ],
+   "avg": {
+    "value": 17.33,
+    "how": "model only",
+    "model": 17.33,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 124,
+   "name": "AIRPORT 33KV",
+   "subco": "TRANSPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 23,
+     "how": "both agree",
+     "model": 23,
+     "ocr": 23
+    }
+   ],
+   "avg": {
+    "value": 23,
+    "how": "both agree",
+    "model": 23,
+    "ocr": 23
+   }
+  },
+  {
+   "sn": 125,
+   "name": "PORTHARCOURT NEW OWERRI 11KV",
+   "subco": "TRANSPOWER",
+   "bandA": true,
+   "colour": "yellow",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 22,
+     "how": "both agree",
+     "model": 22,
+     "ocr": 22
+    },
+    {
+     "value": 23,
+     "how": "both agree",
+     "model": 23,
+     "ocr": 23
+    },
+    {
+     "value": 22,
+     "how": "both agree",
+     "model": 22,
+     "ocr": 22
+    }
+   ],
+   "avg": {
+    "value": 19.1,
+    "how": "both agree",
+    "model": 19.1,
+    "ocr": 19.1
+   }
+  },
+  {
+   "sn": 126,
+   "name": "IRETE INDUSTRIAL 11KV",
+   "subco": "TRANSPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    },
+    {
+     "value": 19,
+     "how": "both agree",
+     "model": 19,
+     "ocr": 19
+    }
+   ],
+   "avg": {
+    "value": 17.33,
+    "how": "model only",
+    "model": 17.33,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 127,
+   "name": "NEW OWERRI 33KV",
+   "subco": "TRANSPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 23,
+     "how": "both agree",
+     "model": 23,
+     "ocr": 23
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 22.81,
+    "how": "both agree",
+    "model": 22.81,
+    "ocr": 22.81
+   }
+  },
+  {
+   "sn": 128,
+   "name": "CBN LEG NEW OWERRI 33KV",
+   "subco": "TRANSPOWER",
+   "bandA": false,
+   "colour": "green",
+   "days": [
+    {
+     "value": 22,
+     "how": "both agree",
+     "model": 22,
+     "ocr": 22
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 21.33,
+    "how": "both agree",
+    "model": 21.33,
+    "ocr": 21.33
+   }
+  },
+  {
+   "sn": 129,
+   "name": "EGBEADA 11KV",
+   "subco": "TRANSPOWER",
+   "bandA": true,
+   "colour": "yellow",
+   "days": [
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    },
+    {
+     "value": 20,
+     "how": "both agree",
+     "model": 20,
+     "ocr": 20
+    },
+    {
+     "value": 22,
+     "how": "both agree",
+     "model": 22,
+     "ocr": 22
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    }
+   ],
+   "avg": {
+    "value": 18.52,
+    "how": "both agree",
+    "model": 18.52,
+    "ocr": 18.52
+   }
+  },
+  {
+   "sn": 130,
+   "name": "OWERRI 3, 33KV",
+   "subco": "TRANSPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 23,
+     "how": "both agree",
+     "model": 23,
+     "ocr": 23
+    },
+    {
+     "value": 23,
+     "how": "both agree",
+     "model": 23,
+     "ocr": 23
+    },
+    {
+     "value": 23,
+     "how": "both agree",
+     "model": 23,
+     "ocr": 23
+    }
+   ],
+   "avg": {
+    "value": 22,
+    "how": "both agree",
+    "model": 22,
+    "ocr": 22
+   }
+  },
+  {
+   "sn": 131,
+   "name": "GRA OWERRI 11KV",
+   "subco": "TRANSPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    },
+    {
+     "value": 7,
+     "how": "both agree",
+     "model": 7,
+     "ocr": 7
+    },
+    {
+     "value": 8,
+     "how": "both agree",
+     "model": 8,
+     "ocr": 8
+    },
+    {
+     "value": 10,
+     "how": "both agree",
+     "model": 10,
+     "ocr": 10
+    }
+   ],
+   "avg": {
+    "value": 7.76,
+    "how": "model only",
+    "model": 7.76,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 132,
+   "name": "TOWNSHIP OWERRI 11KV",
+   "subco": "TRANSPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 8,
+     "how": "both agree",
+     "model": 8,
+     "ocr": 8
+    },
+    {
+     "value": 11,
+     "how": "both agree",
+     "model": 11,
+     "ocr": 11
+    },
+    {
+     "value": 8,
+     "how": "both agree",
+     "model": 8,
+     "ocr": 8
+    },
+    {
+     "value": 5,
+     "how": "both agree",
+     "model": 5,
+     "ocr": 5
+    }
+   ],
+   "avg": {
+    "value": 8.9,
+    "how": "model only",
+    "model": 8.9,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 133,
+   "name": "IKENEGBU 11KV",
+   "subco": "TRANSPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 2,
+     "how": "both agree",
+     "model": 2,
+     "ocr": 2
+    },
+    {
+     "value": 6,
+     "how": "both agree",
+     "model": 6,
+     "ocr": 6
+    },
+    {
+     "value": 7,
+     "how": "both agree",
+     "model": 7,
+     "ocr": 7
+    },
+    {
+     "value": 7,
+     "how": "both agree",
+     "model": 7,
+     "ocr": 7
+    }
+   ],
+   "avg": {
+    "value": 8.43,
+    "how": "model only",
+    "model": 8.43,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 134,
+   "name": "FUT 11KV",
+   "subco": "TRANSPOWER",
+   "bandA": true,
+   "colour": "red",
+   "days": [
+    {
+     "value": 14,
+     "how": "both agree",
+     "model": 14,
+     "ocr": 14
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 16,
+     "how": "both agree",
+     "model": 16,
+     "ocr": 16
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    }
+   ],
+   "avg": {
+    "value": 16.62,
+    "how": "model only",
+    "model": 16.62,
+    "ocr": null
+   }
+  },
+  {
+   "sn": 135,
+   "name": "CAO & NICE 11KV",
+   "subco": "FIRSTPOWER",
+   "bandA": true,
+   "colour": "green",
+   "days": [
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    },
+    {
+     "value": 18,
+     "how": "both agree",
+     "model": 18,
+     "ocr": 18
+    },
+    {
+     "value": 24,
+     "how": "both agree",
+     "model": 24,
+     "ocr": 24
+    }
+   ],
+   "avg": {
+    "value": 22.86,
+    "how": "both agree",
+    "model": 22.86,
+    "ocr": 22.86
+   }
+  }
+ ]
+}

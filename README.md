@@ -26,7 +26,7 @@ Every scored run is listed in [docs/results.md](docs/results.md).
 | Finding the table: 135 rows, all 135 colours match | Works on the 22 December picture |
 | Offline OCR | 588 of 675 figures right, 87 held, 0 wrong, on the 22 December picture |
 | Rule check | Works, tested on real Ikeja Electric and EEDC figures |
-| Vision model step | Built and tested against a pretend model. **Not yet run on a real one** |
+| Vision model step | 675 of 675 figures right with `gemma-4-31b-it` on Google AI Studio, on the 22 December picture. This was a free test, not on a Bittensor subnet |
 | Chutes (subnet 64) as the reader | Not yet run |
 | Forecast (Numinous, subnet 6) | Not built |
 | Evidence store (Hippius, subnet 75) | Not built |
@@ -59,4 +59,4 @@ npm run feeder -- data/2026-12-21.ocr.json "UNN 11KV"
 - [EEDC Band A feeder availability](https://enugudisco.com/index.php/feeder-compliance/band-a-feeder-availability), updated 22 December 2026
 - [NERC's April 2025 order for EEDC](https://nerc.gov.ng/wp-content/uploads/2025/04/EEDC-MYTO-APR-2025.pdf)
 - [Ikeja Electric public notices](https://www.ikejaelectric.com/public-notice-609/), used as test data
-- The answer key in `fixtures/` was typed from the picture. OCR agrees with 588 of its 675 figures. The other 87 have not been checked a second time.
+- The answer key in `fixtures/` was typed from the picture. OCR agrees with 588 of its 675 figures. A vision model agrees with all 675. No person has checked the other 87 yet.
