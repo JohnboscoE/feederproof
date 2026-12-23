@@ -23,10 +23,11 @@ export function prompt(dayCount: number): string {
   ].join("\n");
 }
 
-/** Reads the reply line by line. Anything that is not a clean figure becomes null. */
+/** Reads the reply line by line, leaving out any <thought> or <think> part the model wrote first. Anything that is not a clean figure becomes null. */
 export function parseReply(text: string, firstRow: number, lastRow: number, dayCount: number): Map<number, VisionRow> {
   const rows = new Map<number, VisionRow>();
-  for (const line of text.split(/\r?\n/)) {
+  const answer = text.replace(/<(thought|think)>[\s\S]*?(<\/\1>|$)/g, "\n");
+  for (const line of answer.split(/\r?\n/)) {
     const f = line.trim().replace(/^\||\|$/g, "").split("|").map((s) => s.trim());
     if (f.length !== dayCount + 4 || !/^\d+$/.test(f[0])) continue;
     const sn = Number(f[0]);

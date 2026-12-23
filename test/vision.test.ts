@@ -24,6 +24,12 @@ describe("reading the model's reply", () => {
   it("turns anything that is not a possible figure into null", () => {
     expect(parseReply("7|A B|A|?|25|-3|12h|14", 1, 15, 4).get(7)!.reading).toEqual([null, null, null, null, null]);
   });
+
+  it("ignores the model's thinking, and keeps a first row written on the closing tag's line", () => {
+    const rows = parseReply("<thought>draft:\n1|A|A|9|9|9|9|9.00\n2 is correct</thought>1|A|A|24|24|23|24|23.29\n2|B|A|24|24|21|24|23.14", 1, 15, 4);
+    expect([...rows].map(([sn, r]) => [sn, ...r.reading])).toEqual([[1, 24, 24, 23, 24, 23.29], [2, 24, 24, 21, 24, 23.14]]);
+    expect(parseReply("<thought>cut off early\n1|A|A|9|9|9|9|9.00", 1, 15, 4).size).toBe(0);
+  });
 });
 
 it("needs all three settings before it will call a model", () => {
