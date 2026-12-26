@@ -23,8 +23,8 @@ Every scored run is listed in [docs/results.md](docs/results.md).
 
 | Part | State |
 |---|---|
-| Finding the table: 135 rows, all 135 colours match | Works on the 22 December picture |
-| Offline OCR | 588 of 675 figures right, 87 held, 0 wrong, on the 22 December picture |
+| Finding the table: 135 rows, all 135 colours match | Works on the 22 December picture, both as a phone screenshot and as EEDC's original file |
+| Offline OCR | 651 of 675 figures right, 24 held, 0 wrong, on EEDC's original 22 December file. On a phone screenshot of it: 587 right, 88 held, 0 wrong |
 | Rule check | Works, tested on real Ikeja Electric and EEDC figures |
 | Vision model step | 675 of 675 figures right with `gemma-4-31b-it` on Google AI Studio, on the 22 December picture. This was a free test, not on a Bittensor subnet |
 | Chutes (subnet 64) as the reader | Not yet run |
@@ -49,7 +49,7 @@ npm run feeder -- data/2026-12-21.ocr.json "UNN 11KV"
 ## Limits
 
 - It repeats what EEDC published. It does not measure supply, and it never says a customer is owed money.
-- The OCR and table finder were tuned on one picture. Other days are not tested yet.
+- The OCR and table finder were tuned on one day's table. Other days are not tested yet.
 - When OCR is unsure of a day figure, a wrong reading from the model would be accepted. Comparing with the next day's picture will close this gap.
 - MainPower feeders are in Enugu State, which has its own regulator, so the national rules may not apply there.
 - It never uses EEDC's compensation files, which appear to list individual customers.
@@ -59,4 +59,4 @@ npm run feeder -- data/2026-12-21.ocr.json "UNN 11KV"
 - [EEDC Band A feeder availability](https://enugudisco.com/index.php/feeder-compliance/band-a-feeder-availability), updated 22 December 2026
 - [NERC's April 2025 order for EEDC](https://nerc.gov.ng/wp-content/uploads/2025/04/EEDC-MYTO-APR-2025.pdf)
 - [Ikeja Electric public notices](https://www.ikejaelectric.com/public-notice-609/), used as test data
-- The answer key in `fixtures/` was typed from the picture. OCR agrees with 588 of its 675 figures. A vision model agrees with all 675. No person has checked the other 87 yet.
+- The answer key in `fixtures/` was typed from the picture. OCR of EEDC's original file agrees with 651 of its 675 figures, and a vision model agrees with all 675. No person has checked the rest yet.

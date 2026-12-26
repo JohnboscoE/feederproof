@@ -9,9 +9,19 @@ Every run on a picture that has an answer key, good or bad.
 | 2026-12-22 | google/gemma-4-26b-a4b-it:free | OpenRouter | 22 December | no reply: all 4 requests rate-limited (429) | none | none | none | free |
 | 2026-12-23 | gemma-4-31b-it, first scoring | Google AI Studio | 22 December | 630 of 675 | 630 of 675 | 45 | 0 | free |
 | 2026-12-23 | gemma-4-31b-it, same replies after a parser fix | Google AI Studio | 22 December | 675 of 675 | 675 of 675 | 0 | 0 | free |
+| 2026-12-26 | Offline OCR only | none | 22 December, EEDC's original PNG | not run | 651 of 675 | 23 | **1** | free |
+| 2026-12-26 | Offline OCR only, after a voting fix | none | 22 December, EEDC's original PNG | not run | 651 of 675 | 24 | 0 | free |
+| 2026-12-26 | Offline OCR only, after a voting fix | none | 22 December | not run | 587 of 675 | 88 | 0 | free |
 
 Notes on 23 December:
 
 - Google's service was busy (503) for much of the run, so the nine replies were collected over three tries.
 - The first scoring lost one row from each of the nine strips. The model writes its thinking first and puts the first row on the same line as the closing tag, and the parser dropped that line. The fix is in `src/vision.ts` with a test. The model was not asked again, and the answer key was not changed.
 - Google AI Studio is not a Bittensor subnet. This run is a free test, not the Chutes integration.
+
+Notes on 26 December:
+
+- "22 December" on its own means the phone screenshot in `fixtures/`. The original PNG is the same table, saved from EEDC's page, in `pictures/`.
+- On the original, OCR accepted 1.76 for GRA OWERRI 11KV (row 131). The picture says 7.76, so the answer key is right. Two tries had read 1.76 and one had read 7.76.
+- The fix: two matching tries are now enough only when no other try disagrees. Otherwise it takes three. This also holds one more figure on the screenshot, where the score went from 588 to 587.
+- The 23 December vision run was scored before this fix. Its table still holds the older OCR readings.
