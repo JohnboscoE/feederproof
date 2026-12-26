@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "read": "tsx src/cli.ts read",
     "score": "tsx src/cli.ts score",
-    "feeder": "tsx src/cli.ts feeder"
+    "feeder": "tsx src/cli.ts feeder",
+    "collect": "tsx src/collect.ts"
   },
   "dependencies": {
     "@tesseract.js-data/eng": "^1.0.0",

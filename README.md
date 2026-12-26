@@ -46,6 +46,8 @@ npm run feeder -- data/2026-12-21.ocr.json "UNN 11KV"
 
 `read` takes a minute or two and needs no key. To add the vision model, copy `.env.example` to `.env`, fill in a key, and leave out `--ocr-only`.
 
+`npm run collect` saves the picture now on EEDC's page into `pictures/`, with the time and its SHA-256 fingerprint, unless it is already there. EEDC's site has refused connections from outside Nigeria, so run it from there.
+
 ## Limits
 
 - It repeats what EEDC published. It does not measure supply, and it never says a customer is owed money.
