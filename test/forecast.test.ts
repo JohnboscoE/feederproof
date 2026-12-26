@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { askNuminous, onStreak, question, sameAsLastDay, scoreForecasts, type Forecast } from "../src/forecast.ts";
+import { askNuminous, onStreak, question, sameAsLastDay, scoreForecasts, targetDay, type Forecast } from "../src/forecast.ts";
 import type { FeederHistory } from "../src/history.ts";
 
 const feeder = (hours: (number | null)[], bandA = true, name = "TEST 11KV"): FeederHistory => ({
@@ -61,5 +61,15 @@ describe("measuring the forecast against a simple guess", () => {
     const history = [feeder([9, 9, 21, null])];
     const log = [made("2026-12-19", 0.9, true), made("2026-12-20", 0.2, true), made("2026-12-21", 0.9, true), made("2026-12-30", 0.9, true), made("2026-12-18", 0.4, null)];
     expect(scoreForecasts(log, history)).toEqual({ days: 2, numinousRight: 2, guessRight: 1, notScored: 3 });
+  });
+});
+
+describe("choosing the day to forecast", () => {
+  it("is tomorrow in Lagos, even late at night", () => {
+    expect(targetDay(new Date("2026-12-22T09:00:00Z"), "2026-12-21")).toBe("2026-12-23");
+    expect(targetDay(new Date("2026-12-22T23:30:00Z"), "2026-12-21")).toBe("2026-12-24");
+  });
+  it("refuses when EEDC's figures are too old to say anything about tomorrow", () => {
+    expect(() => targetDay(new Date("2026-12-26T18:00:00Z"), "2026-12-21")).toThrow("EEDC's figures stop at 2026-12-21, too long before 2026-12-27");
   });
 });
