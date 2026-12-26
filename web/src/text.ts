@@ -30,10 +30,10 @@ export function ruleText(f: Pick<Detail, "run">): string {
 }
 
 /** The feeder shown first: one whose average looks fine although its days do not. */
-export function firstToShow(feeders: Summary[]): string {
+export function firstToShow(feeders: Summary[]): string | null {
   const short = (f: Summary) => f.hours.filter((h) => h !== null && h < 20).length;
   const hidden = feeders.filter((f) => f.bandA && f.subco !== "MAINPOWER" && (f.average ?? 0) >= 20).sort((a, b) => short(b) - short(a));
-  return (hidden[0] ?? feeders[0]).name;
+  return (hidden[0] ?? feeders[0])?.name ?? null;
 }
 
 /** Every word typed must appear, so "awka 33" finds "AWKA TR1, 15MVA 33KV/11KV". */

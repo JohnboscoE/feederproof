@@ -69,6 +69,9 @@ describe("choosing the day to forecast", () => {
     expect(targetDay(new Date("2026-12-22T09:00:00Z"), "2026-12-21")).toBe("2026-12-23");
     expect(targetDay(new Date("2026-12-22T23:30:00Z"), "2026-12-21")).toBe("2026-12-24");
   });
+  it("refuses when no figures are saved yet", () => {
+    expect(() => targetDay(new Date("2026-12-22T09:00:00Z"), undefined)).toThrow("No figures are saved yet. Read a picture first");
+  });
   it("refuses when EEDC's figures are too old to say anything about tomorrow", () => {
     expect(() => targetDay(new Date("2026-12-26T18:00:00Z"), "2026-12-21")).toThrow("EEDC's figures stop at 2026-12-21, too long before 2026-12-27");
   });

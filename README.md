@@ -28,9 +28,10 @@ Every scored run is listed in [docs/results.md](docs/results.md).
 | Rule check | Works, tested on real Ikeja Electric and EEDC figures |
 | Vision model step | 675 of 675 figures right with `gemma-4-31b-it` on Google AI Studio, on the 22 December picture. This was a free test, not on a Bittensor subnet |
 | Chutes (subnet 64) as the reader | Not yet run |
-| Forecast (Numinous, subnet 6) | Not built |
-| Evidence store (Hippius, subnet 75) | Not built |
-| Web app | Not built |
+| Joining several pictures | Built. It holds any day the pictures disagree on, and checks new days against the rise in the month's total. Tested with made-up tables, because only one day's picture has been saved so far |
+| Forecast (Numinous, subnet 6) | Built, and tested only against a pretend server. No real forecast has been made yet |
+| Evidence store (Hippius, subnet 75) | Built, and tested only against a pretend server. No picture has been stored there yet, so the app uses the copies in this repo |
+| Web app | Works on a laptop: search, hours, rule, picture check and complaint letter. Not online yet |
 
 ## Run it
 
@@ -39,12 +40,16 @@ You need Node 20.12 or newer.
 ```bash
 npm install
 npm test
-npm run read -- fixtures/eedc-2026-12-22.jpg --last-day 2026-12-21 --ocr-only
+npm run read -- pictures/eedc-2026-12-22.png --last-day 2026-12-21 --ocr-only
 npm run score -- data/2026-12-21.ocr.json fixtures/eedc-2026-12-22.key.csv
 npm run feeder -- data/2026-12-21.ocr.json "UNN 11KV"
 ```
 
 `read` takes a minute or two and needs no key. To add the vision model, copy `.env.example` to `.env`, fill in a key, and leave out `--ocr-only`.
+
+To open the web app, run `npm run build`, then `npm start`, and go to http://127.0.0.1:4173.
+
+`npm run forecast` lists the questions it would ask Numinous. It asks them only with `--ask` and a number. `npm run store` copies the pictures to Hippius. Both need keys, shown in `.env.example`.
 
 `npm run collect` saves the picture now on EEDC's page into `pictures/`, with the time and its SHA-256 fingerprint, unless it is already there. EEDC's site has refused connections from outside Nigeria, so run it from there.
 
@@ -52,7 +57,7 @@ npm run feeder -- data/2026-12-21.ocr.json "UNN 11KV"
 
 - It repeats what EEDC published. It does not measure supply, and it never says a customer is owed money.
 - The OCR and table finder were tuned on one day's table. Other days are not tested yet.
-- When OCR is unsure of a day figure, a wrong reading from the model would be accepted. Comparing with the next day's picture will close this gap.
+- When OCR is unsure of a day figure, a wrong reading from the model would be accepted. The check against the next picture is built to catch this, but it needs a second day's picture to work on.
 - MainPower feeders are in Enugu State, which has its own regulator, so the national rules may not apply there.
 - It never uses EEDC's compensation files, which appear to list individual customers.
 

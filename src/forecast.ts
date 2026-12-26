@@ -15,7 +15,8 @@ export function onStreak(feeders: FeederHistory[]): FeederHistory[] {
 }
 
 /** Tomorrow in Lagos. Refuses when the newest figures are more than three days older, because a run that old says little about tomorrow. */
-export function targetDay(now: Date, lastPublished: string): string {
+export function targetDay(now: Date, lastPublished: string | undefined): string {
+  if (!lastPublished) throw new Error("No figures are saved yet. Read a picture first");
   const target = new Date(now.getTime() + 25 * 3_600_000).toISOString().slice(0, 10);
   if (Date.parse(target) - Date.parse(lastPublished) > 3 * 86_400_000) throw new Error(`EEDC's figures stop at ${lastPublished}, too long before ${target}`);
   return target;

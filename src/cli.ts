@@ -53,7 +53,7 @@ async function store() {
 async function forecast(args: string[]) {
   const file = "data/forecasts.json", feeders = await loadHistory("data"), log = await loadForecasts(file), s = scoreForecasts(log, feeders);
   console.log(`So far, on ${s.days} days EEDC has since published: Numinous right ${s.numinousRight}, "same as the last day" right ${s.guessRight}. Not scored: ${s.notScored}`);
-  const lastPublished = feeders.map((f) => f.days[f.days.length - 1].date).sort().pop(), target = targetDay(new Date(), lastPublished ?? "");
+  const lastPublished = feeders.map((f) => f.days[f.days.length - 1].date).sort().pop(), target = targetDay(new Date(), lastPublished);
   const due = onStreak(feeders).filter((f) => !log.some((x) => x.feeder === f.name && x.target === target));
   const at = args.indexOf("--ask"), count = at < 0 ? 0 : Number(args[at + 1]);
   if (at >= 0 && !(Number.isInteger(count) && count > 0)) throw new Error("--ask needs a number, such as --ask 5");

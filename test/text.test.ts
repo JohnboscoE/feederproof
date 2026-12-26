@@ -17,6 +17,7 @@ it.each([[1, "These figures show no such run."], [2, "the company must publish a
 it("opens with a feeder whose good average hides short days", () => {
   expect(firstToShow([f("GOOD", [24, 24], 23), f("RED", [9, 9], 9), f("HIDDEN", [14, 11], 20.5), f("ENUGU", [14, 11], 20.5, { subco: "MAINPOWER" })])).toBe("HIDDEN");
 });
+it("has nothing to open with when no figures are saved", () => { expect(firstToShow([])).toBeNull(); });
 it("finds a feeder from any of its words, in any case", () => {
   const all = [f("AWKA TR1, 15MVA 33KV/11KV", [9], 9), f("AWKA ROAD 11KV", [9], 9)];
   expect(search(all, "awka 33").map((x) => x.name)).toEqual(["AWKA TR1, 15MVA 33KV/11KV"]);

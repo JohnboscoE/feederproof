@@ -12,7 +12,7 @@ async function ask<T>(path: string): Promise<T> {
 const inAddress = () => new URLSearchParams(location.search).get("feeder");
 
 export function App() {
-  const [list, setList] = useState<{ throughDay: string; feeders: Summary[] }>(), [name, setName] = useState(inAddress), [feeder, setFeeder] = useState<Detail>();
+  const [list, setList] = useState<{ throughDay: string | null; feeders: Summary[] }>(), [name, setName] = useState(inAddress), [feeder, setFeeder] = useState<Detail>();
   const [typed, setTyped] = useState(""), [problem, setProblem] = useState(""), [attempt, setAttempt] = useState(0);
   const title = useRef<HTMLHeadingElement>(null);
 
@@ -34,7 +34,8 @@ export function App() {
         <p className="brand">Feederproof</p>
         <h1 ref={title} tabIndex={-1}>Did your feeder get its 20 hours?</h1>
         <p className="intro">Band A customers pay for at least 20 hours of light a day. EEDC publishes the real hours only as a picture. We read that picture for you.</p>
-        {list && <p className="latest">Latest figures from EEDC: {day(list.throughDay, { day: "numeric", month: "long", year: "numeric" })}</p>}
+        {list && !list.feeders.length && <p className="latest">No figures are saved yet. Come back after EEDC's next picture is read.</p>}
+        {list?.throughDay && <p className="latest">Latest figures from EEDC: {day(list.throughDay, { day: "numeric", month: "long", year: "numeric" })}</p>}
         <form role="search" onSubmit={(e) => { e.preventDefault(); if (found[0]) choose(found[0].name); }}>
           <label htmlFor="find">Find your feeder</label>
           <input id="find" type="search" autoComplete="off" placeholder="Type part of its name, such as Awka" value={typed} onChange={(e) => setTyped(e.target.value)} />
