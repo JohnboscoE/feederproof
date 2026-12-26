@@ -2140,10 +2140,11 @@
      "ocr": 10
     },
     {
-     "value": 11,
-     "how": "ocr only",
+     "value": null,
+     "how": "held",
      "model": null,
-     "ocr": 11
+     "ocr": null,
+     "why": "OCR could not read it"
     }
    ],
    "avg": {

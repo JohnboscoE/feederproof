@@ -3,7 +3,7 @@ import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { expectedColour } from "../src/checks.ts";
 import { findGrid } from "../src/grid.ts";
-import { isHours } from "../src/ocr.ts";
+import { isHours, pickVote } from "../src/ocr.ts";
 import { makeStrips } from "../src/strips.ts";
 import { parseCsv } from "../src/table.ts";
 
@@ -40,4 +40,13 @@ describe("finding the table in the real EEDC picture", () => {
 it("OCR text counts as hours only when it is a clean 0 to 24, and never a lone 1", () => {
   expect(["0", "9", "11", "24"].every(isHours)).toBe(true);
   expect(["", "1", "25", "07", "1.5", "x"].some(isHours)).toBe(false);
+});
+
+describe("choosing between OCR's tries at one figure", () => {
+  it.each([
+    [[["1.76", 2], ["7.76", 1]], null], // row 131 of EEDC's original 22 December file, where the picture says 7.76
+    [[["11.05", 3], ["1.05", 1]], "11.05"], [[["14", 2]], "14"], [[["14", 1]], null], [[["14", 2], ["11", 2]], null], [[], null],
+  ] as [[string, number][], string | null][])("%j gives %s", (votes, want) => {
+    expect(pickVote(new Map(votes))).toBe(want);
+  });
 });

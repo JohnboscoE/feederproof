@@ -41,6 +41,12 @@ export function isHours(text: string): boolean {
   return /^(0|[1-9]\d?)$/.test(text) && Number(text) <= 24 && text !== "1";
 }
 
+/** Two matching tries are enough when no other try gave a different figure. Otherwise it takes three. */
+export function pickVote(votes: Map<string, number>): string | null {
+  const [first, second] = [...votes].sort((a, b) => b[1] - a[1]);
+  return first && first[1] >= (second ? 3 : 2) ? first[0] : null;
+}
+
 async function readCell(worker: Worker, picture: Picture, [x0, x1]: Span, [y0, y1]: Span, depth: number, accept: (t: string) => boolean, letters: string): Promise<number | null> {
   const isAverage = letters.includes("."), rowTop = Math.max(y0, y1 - depth);
   const votes = new Map<string, number>();
@@ -48,14 +54,14 @@ async function readCell(worker: Worker, picture: Picture, [x0, x1]: Span, [y0, y
   for (const t of TRIES) {
     const width = x1 - x0 - 9, height = y1 - rowTop - 2 * t.pad;
     const cell = sharp(picture.data, { raw: picture.raw }).extract({ left: x0 + 5, top: rowTop + t.pad, width, height });
-    const plain = await (isAverage ? cell.extractChannel("green") : cell.greyscale()).resize({ width: width * t.zoom, kernel: "lanczos3" }).normalise().png().toBuffer();
+    const plain = await (isAverage ? cell.extractChannel("green") : cell.greyscale()).resize({ width: width * t.zoom, kernel: "lanczos3" }).normalise().png({ compressionLevel: 1 }).toBuffer();
     const sharpened = t.cut ? sharp(plain).threshold(t.cut) : sharp(plain);
-    const image = await sharpened.extend({ top: 40, bottom: 40, left: 40, right: 40, background: "white" }).withMetadata({ density: 72 }).png().toBuffer();
+    const image = await sharpened.extend({ top: 40, bottom: 40, left: 40, right: 40, background: "white" }).withMetadata({ density: 72 }).png({ compressionLevel: 1 }).toBuffer();
     const text = (await worker.recognize(image)).data.text.replace(/\s/g, "");
     if (!accept(text)) continue;
     votes.set(text, (votes.get(text) ?? 0) + 1);
     if (votes.get(text) === 3) return Number(text);
   }
-  const [first, second] = [...votes].sort((a, b) => b[1] - a[1]);
-  return first && first[1] >= 2 && first[1] > (second?.[1] ?? 0) ? Number(first[0]) : null;
+  const picked = pickVote(votes);
+  return picked === null ? null : Number(picked);
 }
