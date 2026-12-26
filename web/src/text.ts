@@ -1,0 +1,43 @@
+import type { HistoryDay } from "../../src/history.ts";
+import type { DayCheck } from "../../src/rules.ts";
+
+export type Summary = { name: string; subco: string; bandA: boolean; hours: (number | null)[]; currentRun: number; average: number | null };
+export type Detail = {
+  name: string; subco: string; bandA: boolean; days: HistoryDay[]; average: { value: number; throughDay: string } | null;
+  run: DayCheck; runMayBeLonger: boolean; ownRegulator: boolean; dayRule: string | null; averageRule: string | null;
+  forecast: { target: string; chance: number; askedAt: string } | null; complaint: string | null;
+};
+
+export const day = (iso: string, options: Intl.DateTimeFormatOptions = { day: "numeric", month: "long" }) => new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-GB", { ...options, timeZone: "UTC" });
+const count = (n: number) => `${n} ${n === 1 ? "day" : "days"}`;
+
+/** The one sentence a customer came for. It never says more than the published figures do. */
+export function verdict(f: Pick<Detail, "days" | "run" | "runMayBeLonger">): string {
+  const known = f.days.filter((d) => d.value !== null).length, { currentRun, longestRun, shortDays } = f.run;
+  if (!known) return "No figure could be read for this feeder yet";
+  if (!shortDays) return `No day under 20 hours in the ${count(known)} we could read`;
+  if (currentRun > 1) return `${f.runMayBeLonger ? "At least " : ""}${count(currentRun)} in a row under 20 hours`;
+  if (longestRun > 1) return `${count(longestRun)} in a row under 20 hours`;
+  return `${shortDays} of ${count(known)} under 20 hours`;
+}
+
+/** What NERC's April 2025 order for EEDC says about the longest run in these figures. */
+export function ruleText(f: Pick<Detail, "run">): string {
+  const run = f.run.longestRun, order = "NERC's April 2025 order for EEDC";
+  if (run >= 7) return `After seven short days in a row, ${order} calls for a downgrade from Band A.`;
+  if (run >= 2) return `After two short days in a row, ${order} says the company must publish an explanation.`;
+  return `${order} acts on two or more short days in a row. These figures show no such run.`;
+}
+
+/** The feeder shown first: one whose average looks fine although its days do not. */
+export function firstToShow(feeders: Summary[]): string {
+  const short = (f: Summary) => f.hours.filter((h) => h !== null && h < 20).length;
+  const hidden = feeders.filter((f) => f.bandA && f.subco !== "MAINPOWER" && (f.average ?? 0) >= 20).sort((a, b) => short(b) - short(a));
+  return (hidden[0] ?? feeders[0]).name;
+}
+
+/** Every word typed must appear, so "awka 33" finds "AWKA TR1, 15MVA 33KV/11KV". */
+export function search(feeders: Summary[], typed: string): Summary[] {
+  const words = typed.toUpperCase().split(/\s+/).filter(Boolean);
+  return words.length ? feeders.filter((f) => words.every((w) => f.name.toUpperCase().includes(w))) : [];
+}

@@ -61,7 +61,7 @@ describe("choosing between readings of the same picture", () => {
     expect(pickTables([ocr, poor])).toEqual([poor]);
   });
   it("finds the three short days that UNN 11KV's green average hides", () => {
-    const real = ["data/2026-12-21.ocr.json", "data/2026-12-21.gemma-4-31b-it.json"].map((f): Table => JSON.parse(fs.readFileSync(f, "utf8")));
+    const real = ["fixtures/screenshot.ocr.json", "fixtures/screenshot.gemma-4-31b-it.json"].map((f): Table => JSON.parse(fs.readFileSync(f, "utf8")));
     const all = buildHistory(real), unn = all.find((f) => f.name === "UNN 11KV")!;
     expect(all).toHaveLength(135);
     expect(unn.days.slice(0, 3).map((d) => d.value)).toEqual([14, 11, 14]);

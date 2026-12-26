@@ -1,0 +1,60 @@
+:root { --sky: #e3ebf1; --ink: #10202f; --night: #14273f; --dark: #2b4463; --lamp: #ffc83d; --gap: #ff8f70; --rule: #b5c4d0; --side: clamp(1rem, 4vw, 2rem); }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--sky); color: var(--ink); font: 400 1.0625rem/1.55 "Archivo Variable", system-ui, sans-serif; }
+#root { max-width: 46rem; margin: 0 auto; }
+header, footer, article > section, .always, .problem { padding: 0 var(--side); }
+h1, h2, h3, .brand { font-stretch: 112%; line-height: 1.15; }
+h1 { font-size: clamp(1.9rem, 7vw, 2.9rem); font-weight: 750; letter-spacing: -0.02em; margin: 1.5rem 0 0.75rem; outline: none; text-wrap: balance; }
+h2 { font-size: 1.05rem; font-weight: 600; font-stretch: 88%; color: #c9d8e6; }
+h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; }
+.brand { font-weight: 700; padding-top: 1.25rem; }
+.intro, section > p, .held { max-width: 38rem; }
+section > p + p { margin-top: 0.5rem; }
+.latest { font-weight: 650; margin-top: 0.75rem; }
+a { color: inherit; text-underline-offset: 0.15em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+form { margin: 1.5rem 0; }
+label { display: block; font-weight: 650; margin-bottom: 0.35rem; }
+input, textarea { width: 100%; font: inherit; color: inherit; background: #fff; border: 2px solid var(--ink); border-radius: 0.4rem; padding: 0.7rem 0.85rem; }
+input::placeholder { color: #566a7b; }
+textarea { font-size: 1rem; line-height: 1.5; resize: vertical; margin-top: 1rem; }
+.results { list-style: none; padding: 0; margin-top: 0.5rem; }
+.results button { display: flex; justify-content: space-between; gap: 1rem; width: 100%; text-align: left; background: none; color: inherit; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; padding: 0.7rem 0.25rem; font: inherit; font-stretch: 88%; cursor: pointer; }
+.results button:hover { background: #fff; }
+.hours { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.none { padding: 0.7rem 0.25rem; }
+
+article > .night { background: var(--night); color: #fff; padding-block: 1.75rem 1.5rem; }
+.night :focus-visible { outline-color: var(--lamp); }
+.verdict { font-size: clamp(1.5rem, 5.6vw, 2.1rem); font-weight: 700; font-stretch: 105%; line-height: 1.2; text-wrap: balance; }
+.street { --w: clamp(0.85rem, 3.9vw, 1.5rem); --between: 0.2rem; list-style: none; display: flex; gap: clamp(0.8rem, 4vw, 2.2rem); overflow-x: auto; padding: 1.75rem 0 0.5rem; }
+.day { position: relative; flex: none; }
+.day::before { content: ""; position: absolute; left: -3rem; right: -3rem; top: calc(var(--w) * 1.2 + var(--between) * 1.5 - 1px); height: 2px; background: #fff; }
+.day:first-child::before { left: 0; } .day:last-child::before { right: 0; }
+.building { display: grid; grid-template-columns: repeat(4, var(--w)); grid-auto-rows: calc(var(--w) * 1.2); gap: var(--between); row-gap: var(--between); margin-bottom: 0.6rem; }
+.building i { border-radius: 1px; background: var(--dark); }
+.building i:nth-child(n + 5) { transform: translateY(var(--between)); }
+.building .lit { background: var(--lamp); animation: light 0.25s both; }
+.building .missing { background: none; box-shadow: inset 0 0 0 1.5px var(--gap); }
+.building .unknown { background: repeating-linear-gradient(45deg, var(--dark) 0 3px, transparent 3px 6px); }
+@keyframes light { from { background: var(--dark); } }
+@media (prefers-reduced-motion: reduce) { .building .lit { animation: none; } }
+.day strong { display: block; font-size: 1.5rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.day small { font-size: 0.85rem; font-weight: 450; }
+.day time { font-size: 0.9rem; color: #c9d8e6; white-space: nowrap; }
+.night .key { font-size: 0.92rem; color: #c9d8e6; margin-top: 1rem; }
+
+article > section:not(.night) { padding-block: 1.75rem 0; }
+.held { padding-left: 1.1rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1rem; }
+.actions button, .button, .problem button { font: inherit; font-weight: 650; color: var(--ink); background: none; border: 2px solid var(--ink); border-radius: 0.4rem; padding: 0.6rem 1rem; text-decoration: none; cursor: pointer; }
+.actions .main { background: var(--lamp); }
+.actions button:hover, .button:hover, .problem button:hover { background: #fff; }
+.actions .main:hover { background: #ffd769; }
+.print { font-size: 0.92rem; } .print span { overflow-wrap: anywhere; }
+.problem { padding-block: 1rem; } .problem button { margin-top: 0.75rem; }
+.always { margin-top: 2.5rem; } .always summary { font-weight: 650; cursor: pointer; }
+footer { padding-block: 2.5rem; font-size: 0.95rem; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (min-width: 48rem) { article > .night { border-radius: 0.6rem; } }
