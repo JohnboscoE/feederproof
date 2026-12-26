@@ -6,7 +6,7 @@ import { draftComplaint } from "./complaint.ts";
 import { matches, openStore } from "./evidence.ts";
 import type { Forecast } from "./forecast.ts";
 import type { FeederHistory } from "./history.ts";
-import { findOriginal, loadForecasts, loadHistory, type Original } from "./load.ts";
+import { findOriginal, keepOriginals, loadForecasts, loadHistory, type Original } from "./load.ts";
 import { AVERAGE_TEXT, DAY_TEXT, checkAverage, checkDays } from "./rules.ts";
 
 export type AppData = { feeders: FeederHistory[]; forecasts: Forecast[]; picture(sha256: string): Promise<Original | null> };
@@ -78,15 +78,18 @@ export function createApp(load: () => Promise<AppData>, webDir?: string): http.R
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try { process.loadEnvFile(); } catch { /* no .env file */ }
   const root = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), at = (p: string) => path.join(root, p), store = openStore(process.env);
+  const picture = keepOriginals((sha) => findOriginal(sha, store, [at("pictures"), at("fixtures")]));
   let kept: { time: number; data: Promise<AppData> } | undefined;
   const load = () => {
     if (!kept || Date.now() - kept.time > 60_000) {
-      const data = Promise.all([loadHistory(at("data")), loadForecasts(at("data/forecasts.json"))]).then(([feeders, forecasts]): AppData => ({ feeders, forecasts, picture: (sha) => findOriginal(sha, store, [at("pictures"), at("fixtures")]) }));
+      const data = Promise.all([loadHistory(at("data")), loadForecasts(at("data/forecasts.json"))]).then(([feeders, forecasts]): AppData => ({ feeders, forecasts, picture }));
       kept = { time: Date.now(), data };
       data.catch(() => { kept = undefined; });
     }
     return kept.data;
   };
+  // Fetch the newest picture now, so the first visitor does not wait for it.
+  load().then(({ feeders }) => { const newest = feeders[0]?.days.at(-1)?.seen.at(-1); return newest && picture(newest.sha256); }).catch((e: Error) => console.error(e.message));
   const port = Number(process.env.PORT ?? 4173), host = process.env.HOST ?? "127.0.0.1";
   http.createServer(createApp(load, at("web/dist"))).listen(port, host, () => console.log(`Feederproof is at http://${host}:${port}`));
 }

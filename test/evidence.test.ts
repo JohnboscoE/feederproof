@@ -6,7 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { matches, openStore, storePictures, type Store } from "../src/evidence.ts";
-import { findOriginal } from "../src/load.ts";
+import { findOriginal, keepOriginals, type Original } from "../src/load.ts";
 
 const sha = (b: Buffer) => createHash("sha256").update(b).digest("hex");
 const picture = Buffer.from("pretend picture bytes");
@@ -58,6 +58,34 @@ describe("finding an original", () => {
   });
 });
 
+describe("remembering a picture that has been checked", () => {
+  const setup = (...answers: (Original | null | Error)[]) => {
+    let clock = 0; const asked: string[] = [];
+    const get = keepOriginals(async (s) => { const a = answers[Math.min(asked.push(s), answers.length) - 1]; if (a instanceof Error) throw a; return a; }, () => clock, 2);
+    return { get, asked, wait: (ms: number) => { clock += ms; } };
+  };
+  const hippius: Original = { file: picture, from: "Hippius" }, local: Original = { file: picture, from: "Feederproof" };
+  it("asks Hippius once, even for two visitors at the same moment", async () => {
+    const s = setup(hippius);
+    expect(await Promise.all([s.get("a"), s.get("a")])).toEqual([hippius, hippius]);
+    s.wait(86_400_000); await s.get("a");
+    expect(s.asked).toEqual(["a"]);
+  });
+  it("tries Hippius again a minute after using the local copy", async () => {
+    const s = setup(local, hippius);
+    expect([await s.get("a"), await s.get("a")]).toEqual([local, local]);
+    s.wait(60_001);
+    expect(await s.get("a")).toEqual(hippius);
+    expect(s.asked).toHaveLength(2);
+  });
+  it("does not remember a failure, and lets go of the oldest when full", async () => {
+    const s = setup(new Error("disk"), hippius);
+    await expect(s.get("a")).rejects.toThrow("disk");
+    for (const name of ["a", "b", "c", "a"]) await s.get(name);
+    expect(s.asked).toEqual(["a", "a", "b", "c", "a"]);
+  });
+});
+
 describe("talking to Hippius", () => {
   let server: http.Server | undefined;
   afterEach(() => { server?.closeAllConnections(); server?.close(); });
@@ -92,5 +120,9 @@ describe("talking to Hippius", () => {
     const url = await listen((req, res) => { req.resume(); res.statusCode = 403; res.end("<Error><Code>AccessDenied</Code><Message>do-not-print-me</Message></Error>"); });
     const error = await openStore({ ...keys, HIPPIUS_ENDPOINT: url })!.put("a.png", picture).catch((e: Error) => e) as Error;
     expect(error.message).toBe("Hippius answered 403 (AccessDenied)");
+  });
+  it("names the fault when Hippius cannot be reached", async () => {
+    const error = await openStore({ ...keys, HIPPIUS_ENDPOINT: "http://127.0.0.1:1" })!.has("a.png").catch((e: Error) => e) as Error;
+    expect(error.message).toBe("Could not reach Hippius (ECONNREFUSED)");
   });
 });

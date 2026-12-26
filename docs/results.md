@@ -12,6 +12,7 @@ Every run on a picture that has an answer key, good or bad.
 | 2026-12-26 | Offline OCR only | none | 22 December, EEDC's original PNG | not run | 651 of 675 | 23 | **1** | free |
 | 2026-12-26 | Offline OCR only, after a voting fix | none | 22 December, EEDC's original PNG | not run | 651 of 675 | 24 | 0 | free |
 | 2026-12-26 | Offline OCR only, after a voting fix | none | 22 December | not run | 587 of 675 | 88 | 0 | free |
+| 2026-12-26 | `gemma-4-31b-it` | Google AI Studio | 22 December, EEDC's original PNG | not finished: 1 of 9 parts, after 12 tries stopped by "high demand" answers and dropped connections | none | none | none | free |
 
 Notes on 23 December:
 

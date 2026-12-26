@@ -32,3 +32,18 @@ export async function findOriginal(sha256: string, store: Store | null, dirs: st
   }
   return null;
 }
+
+/** Remembers checked pictures, so visitors don't wait for Hippius each time. A local copy is remembered for one minute, then Hippius is tried again. */
+export function keepOriginals(find: (sha256: string) => Promise<Original | null>, now: () => number = Date.now, limit = 20): (sha256: string) => Promise<Original | null> {
+  const kept = new Map<string, { until: number; found: Promise<Original | null> }>();
+  return (sha256) => {
+    const had = kept.get(sha256);
+    if (had && had.until > now()) return had.found;
+    const entry = { until: Infinity, found: find(sha256) };
+    kept.delete(sha256);
+    kept.set(sha256, entry);
+    if (kept.size > limit) kept.delete(kept.keys().next().value!);
+    entry.found.then((o) => { if (o?.from !== "Hippius") entry.until = now() + 60_000; }, () => { kept.delete(sha256); });
+    return entry.found;
+  };
+}

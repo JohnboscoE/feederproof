@@ -11,8 +11,8 @@ export const matches = (file: Buffer, sha256: string) => fingerprint(file) === s
 
 /** Says what went wrong without repeating the server's text, which could hold something private. */
 function explain(e: unknown): Error {
-  const { name, $metadata } = e as { name?: string; $metadata?: { httpStatusCode?: number } };
-  return new Error($metadata?.httpStatusCode ? `Hippius answered ${$metadata.httpStatusCode} (${name})` : `Could not reach Hippius (${name})`);
+  const { name, code, $metadata } = e as { name?: string; code?: string; $metadata?: { httpStatusCode?: number } };
+  return new Error($metadata?.httpStatusCode ? `Hippius answered ${$metadata.httpStatusCode} (${name})` : `Could not reach Hippius (${code ?? name})`);
 }
 
 /** Hippius, subnet 75, which speaks the S3 protocol. Returns null until its three settings are in .env. */
@@ -21,6 +21,7 @@ export function openStore(env: Record<string, string | undefined>): Store | null
   if (!Bucket || !accessKeyId || !secretAccessKey) return null;
   const s3 = new S3Client({
     endpoint: env.HIPPIUS_ENDPOINT || "https://s3.hippius.com", region: "decentralized", forcePathStyle: true, credentials: { accessKeyId, secretAccessKey },
+    maxAttempts: 2, requestHandler: { connectionTimeout: 5_000, requestTimeout: 30_000 },
     requestChecksumCalculation: "WHEN_REQUIRED", responseChecksumValidation: "WHEN_REQUIRED",
   });
   return {
