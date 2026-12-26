@@ -60,16 +60,22 @@ async function ask(jpeg: Buffer, text: string, cfg: VisionConfig): Promise<strin
     model: cfg.model, temperature: 0, max_tokens: 4000,
     messages: [{ role: "user", content: [{ type: "text", text }, { type: "image_url", image_url: { url: `data:image/jpeg;base64,${jpeg.toString("base64")}` } }] }],
   });
-  for (let attempt = 1; ; attempt++) {
+  const send = async () => {
     const res = await fetch(`${cfg.baseUrl}/chat/completions`, { method: "POST", headers: { authorization: `Bearer ${cfg.key}`, "content-type": "application/json" }, body, signal: AbortSignal.timeout(180_000) });
-    const raw = await res.text();
-    if (res.ok) {
+    return { status: res.status, raw: await res.text() };
+  };
+  /** Status 0 means no whole answer came back. */
+  const dropped = (e: Error & { cause?: { code?: string } }) => ({ status: 0, raw: e.name === "TimeoutError" ? "no answer in 3 minutes" : `connection lost (${e.cause?.code ?? e.name})` });
+  for (let attempt = 1; ; attempt++) {
+    const { status, raw } = await send().catch(dropped);
+    if (status >= 200 && status < 300) {
       const content = JSON.parse(raw)?.choices?.[0]?.message?.content;
       if (typeof content === "string" && content.trim()) return content;
       throw new Error(`${cfg.model} sent an empty reply: ${raw.slice(0, 300)}`);
     }
-    if ((res.status !== 429 && res.status < 500) || attempt === 4) throw new Error(`${cfg.model} answered ${res.status}: ${raw.slice(0, 300)}`);
-    console.log(`  ${res.status} from the model, trying again in ${(wait * attempt) / 1000}s`);
+    if (!status && attempt === 4) throw new Error(`Could not reach ${new URL(cfg.baseUrl).hostname}: ${raw}`);
+    if ((status && status !== 429 && status < 500) || attempt === 4) throw new Error(`${cfg.model} answered ${status}: ${raw.slice(0, 300)}`);
+    console.log(`  ${status ? `${status} from the model` : raw}, trying again in ${(wait * attempt) / 1000}s`);
     await new Promise((r) => setTimeout(r, wait * attempt));
   }
 }

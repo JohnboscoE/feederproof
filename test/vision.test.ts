@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { findGrid } from "../src/grid.ts";
-import { makeStrips } from "../src/strips.ts";
+import { makeStrips, type Strip } from "../src/strips.ts";
 import { buildRows, parseCsv, parseFeeders, score } from "../src/table.ts";
 import type { Table } from "../src/types.ts";
 import { parseReply, readWithVision, visionConfig, type VisionConfig } from "../src/vision.ts";
@@ -79,5 +79,28 @@ describe("the whole path with a pretend model", () => {
   it("refuses to line rows up with a feeder list of a different length", async () => {
     const grid = await findGrid(picture);
     expect(() => buildRows(grid, feeders.slice(1), null, ocr, 21)).toThrow("135 rows but data/feeders.csv has 134");
+  });
+});
+
+describe("a connection that drops", () => {
+  const strip = { firstRow: 1, lastRow: 1, jpeg: Buffer.from("x") } as Strip;
+  const dropping = async (drops: number) => {
+    let calls = 0;
+    const server = http.createServer((req, res) => { calls++; if (calls <= drops) return void req.socket.destroy(); res.end(JSON.stringify({ choices: [{ message: { content: "1|TEST 11KV|A|9|9|9|9|9.00" } }] })); });
+    await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
+    const cfg = { baseUrl: `http://127.0.0.1:${(server.address() as { port: number }).port}`, model: "m", key: "do-not-print-me", retryMs: 1, cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), "feederproof-")) };
+    return { cfg, calls: () => calls, close: () => { server.closeAllConnections(); server.close(); } };
+  };
+  it("is tried again, like a busy answer", async () => {
+    const s = await dropping(2);
+    expect((await readWithVision([strip], 4, "abc", s.cfg)).get(1)?.reading).toEqual([9, 9, 9, 9, 9]);
+    expect(s.calls()).toBe(3);
+    s.close();
+  });
+  it("is reported after four tries, without the key", async () => {
+    const s = await dropping(99), error = await readWithVision([strip], 4, "abc", s.cfg).catch((e: Error) => e) as Error;
+    expect(error.message).toMatch(/^Could not reach 127\.0\.0\.1: connection lost \(\w+\)$/);
+    expect(s.calls()).toBe(4);
+    s.close();
   });
 });
