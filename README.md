@@ -30,7 +30,7 @@ Every scored run is listed in [docs/results.md](docs/results.md).
 | Chutes (subnet 64) as the reader | Not yet run |
 | Joining several pictures | Built. It holds any day the pictures disagree on, and checks new days against the rise in the month's total. Tested with made-up tables, because only one day's picture has been saved so far |
 | Forecast (Numinous, subnet 6) | Built, and tested only against a pretend server. No real forecast has been made yet |
-| Evidence store (Hippius, subnet 75) | Built, and tested only against a pretend server. No picture has been stored there yet, so the app uses the copies in this repo |
+| Evidence store (Hippius, subnet 75) | Works. EEDC's original 22 December picture was stored on 26 December and read back unchanged. The app shows that copy, and uses the one in this repo if Hippius cannot be reached |
 | Web app | Works on a laptop: search, hours, rule, picture check and complaint letter. Not online yet |
 
 ## Run it

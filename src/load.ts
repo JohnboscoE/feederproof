@@ -1,7 +1,6 @@
-import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import type { Store } from "./evidence.ts";
+import { matches, type Store } from "./evidence.ts";
 import type { Forecast } from "./forecast.ts";
 import { buildHistory, type FeederHistory } from "./history.ts";
 import type { Table } from "./types.ts";
@@ -16,12 +15,20 @@ export async function loadForecasts(file: string): Promise<Forecast[]> {
   return fs.readFile(file, "utf8").then(JSON.parse, (e) => { if (e.code === "ENOENT") return []; throw e; });
 }
 
-/** Finds an original picture by fingerprint, in the outside store first and then in these folders. */
-export async function findOriginal(sha256: string, store: Store | null, dirs: string[]): Promise<Buffer | null> {
-  for (const ext of store ? ["png", "jpg"] : []) if (await store!.has(`${sha256}.${ext}`)) return store!.get(`${sha256}.${ext}`);
+export type Original = { file: Buffer; from: "Hippius" | "Feederproof" };
+
+/** Finds an original picture by fingerprint: on Hippius first, then in these folders if Hippius cannot give an unchanged copy. */
+export async function findOriginal(sha256: string, store: Store | null, dirs: string[]): Promise<Original | null> {
+  if (store) try {
+    for (const ext of ["png", "jpg"]) if (await store.has(`${sha256}.${ext}`)) {
+      const file = await store.get(`${sha256}.${ext}`);
+      if (matches(file, sha256)) return { file, from: "Hippius" };
+      console.error(`The copy of ${sha256} on Hippius does not match its fingerprint`);
+    }
+  } catch (e) { console.error((e as Error).message); }
   for (const dir of dirs) for (const f of (await fs.readdir(dir)).filter((n) => /\.(png|jpe?g)$/i.test(n))) {
     const file = await fs.readFile(path.join(dir, f));
-    if (createHash("sha256").update(file).digest("hex") === sha256) return file;
+    if (matches(file, sha256)) return { file, from: "Feederproof" };
   }
   return null;
 }

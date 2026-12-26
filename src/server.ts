@@ -6,10 +6,10 @@ import { draftComplaint } from "./complaint.ts";
 import { matches, openStore } from "./evidence.ts";
 import type { Forecast } from "./forecast.ts";
 import type { FeederHistory } from "./history.ts";
-import { findOriginal, loadForecasts, loadHistory } from "./load.ts";
+import { findOriginal, loadForecasts, loadHistory, type Original } from "./load.ts";
 import { AVERAGE_TEXT, DAY_TEXT, checkAverage, checkDays } from "./rules.ts";
 
-export type AppData = { feeders: FeederHistory[]; forecasts: Forecast[]; picture(sha256: string): Promise<Buffer | null> };
+export type AppData = { feeders: FeederHistory[]; forecasts: Forecast[]; picture(sha256: string): Promise<Original | null> };
 class Problem extends Error { constructor(readonly status: number, message: string) { super(message); } }
 
 const lastDate = (f: FeederHistory) => f.days[f.days.length - 1].date;
@@ -35,7 +35,7 @@ const TYPES: Record<string, string> = { ".html": "text/html; charset=utf-8", ".j
 
 /** Answers the page's questions. webDir is the built page, and may be left out in tests. */
 export function createApp(load: () => Promise<AppData>, webDir?: string): http.RequestListener {
-  const answer = async (address: string): Promise<{ type: string; body: string | Buffer; keep?: boolean }> => {
+  const answer = async (address: string): Promise<{ type: string; body: string | Buffer; keep?: boolean; from?: string }> => {
     let parts: string[];
     try { parts = address.split("?")[0].split("/").slice(1).map(decodeURIComponent); } catch { throw new Problem(400, "That address cannot be read"); }
     const json = (value: unknown) => ({ type: "application/json; charset=utf-8", body: JSON.stringify(value) });
@@ -48,10 +48,10 @@ export function createApp(load: () => Promise<AppData>, webDir?: string): http.R
         return json(detail(found, forecasts));
       }
       if (parts[1] === "pictures" && parts.length === 3) {
-        const known = feeders.some((f) => f.days.some((d) => d.seen.some((s) => s.sha256 === parts[2]))), file = known ? await picture(parts[2]) : null;
-        if (!file) throw new Problem(404, "That picture is not stored");
-        if (!matches(file, parts[2])) throw new Problem(502, "The stored picture no longer matches its fingerprint, so it is not shown");
-        return { type: file[0] === 0x89 ? "image/png" : "image/jpeg", body: file, keep: true };
+        const known = feeders.some((f) => f.days.some((d) => d.seen.some((s) => s.sha256 === parts[2]))), found = known ? await picture(parts[2]) : null;
+        if (!found) throw new Problem(404, "That picture is not stored");
+        if (!matches(found.file, parts[2])) throw new Problem(502, "The stored picture no longer matches its fingerprint, so it is not shown");
+        return { type: found.file[0] === 0x89 ? "image/png" : "image/jpeg", body: found.file, keep: true, from: found.from };
       }
     } else if (webDir) {
       const wanted = path.join(webDir, ...parts), inside = wanted.startsWith(webDir + path.sep) && path.extname(wanted) in TYPES;
@@ -65,7 +65,8 @@ export function createApp(load: () => Promise<AppData>, webDir?: string): http.R
     res.setHeader("X-Content-Type-Options", "nosniff");
     try {
       if (req.method !== "GET" && req.method !== "HEAD") throw new Problem(405, "Only reading is allowed");
-      const { type, body, keep } = await answer(req.url ?? "/");
+      const { type, body, keep, from } = await answer(req.url ?? "/");
+      if (from) res.setHeader("X-Picture-From", from);
       res.writeHead(200, { "Content-Type": type, "Cache-Control": keep ? "public, max-age=31536000, immutable" : "no-cache" }).end(req.method === "HEAD" ? undefined : body);
     } catch (e) {
       if (!(e instanceof Problem)) console.error(e);

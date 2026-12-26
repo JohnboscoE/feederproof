@@ -99,13 +99,14 @@ function Feeder({ f }: { f: Detail }) {
 }
 
 function Proof({ sha256 }: { sha256: string }) {
-  const [state, setState] = useState<"" | "checking" | "same" | "different" | "failed">(""), src = `/api/pictures/${sha256}`;
+  const [state, setState] = useState<"" | "checking" | "same" | "different" | "failed">(""), [from, setFrom] = useState(""), src = `/api/pictures/${sha256}`;
   const check = async () => {
     setState("checking");
     try {
       const res = await fetch(src, { cache: "reload" });
       if (!res.ok) throw new Error();
       const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", await res.arrayBuffer()))].map((b) => b.toString(16).padStart(2, "0")).join("");
+      setFrom(res.headers.get("X-Picture-From") ?? "");
       setState(hash === sha256 ? "same" : "different");
     } catch { setState("failed"); }
   };
@@ -114,7 +115,7 @@ function Proof({ sha256 }: { sha256: string }) {
       <h3>See the proof</h3>
       <p>These figures come from EEDC's own picture. We keep the original, because EEDC replaces it with each update.</p>
       <p className="actions"><a className="button" href={src} target="_blank" rel="noreferrer">Open EEDC's picture</a><button onClick={check} disabled={state === "checking"}>Check that it is unchanged</button></p>
-      <p role="status">{{ "": "", checking: "Checking the picture on your device", same: "Unchanged. The picture matches the fingerprint taken when it was saved.", different: "The picture does not match its fingerprint. Do not rely on it.", failed: "The picture could not be checked. Try again." }[state]}</p>
+      <p role="status">{{ "": "", checking: "Checking the picture on your device", same: `Unchanged. The picture matches the fingerprint taken when it was saved.${from === "Hippius" ? " This copy came from Hippius, a storage network on Bittensor that Feederproof does not run." : ""}`, different: "The picture does not match its fingerprint. Do not rely on it.", failed: "The picture could not be checked. Try again." }[state]}</p>
       <p className="print">Fingerprint (SHA-256): <span>{sha256}</span></p>
     </section>
   );

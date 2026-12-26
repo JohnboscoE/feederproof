@@ -25,3 +25,9 @@ Notes on 26 December:
 - On the original, OCR accepted 1.76 for GRA OWERRI 11KV (row 131). The picture says 7.76, so the answer key is right. Two tries had read 1.76 and one had read 7.76.
 - The fix: two matching tries are now enough only when no other try disagrees. Otherwise it takes three. This also holds one more figure on the screenshot, where the score went from 588 to 587.
 - The 23 December vision run was scored before this fix. Its table still holds the older OCR readings.
+
+## Evidence store
+
+| Date | Store | Picture | Result |
+|---|---|---|---|
+| 2026-12-26 | Hippius, Bittensor subnet 75 | `eedc-2026-12-22.png`, 829,213 bytes | Stored, read back, and the SHA-256 matched: `6dcf10e08e1f639f69aa2c5bb3c421fab512f159f21c7e65ec9793c4c1d8388b`. A second run found it there and sent nothing |

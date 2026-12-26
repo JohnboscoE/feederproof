@@ -6,6 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { matches, openStore, storePictures, type Store } from "../src/evidence.ts";
+import { findOriginal } from "../src/load.ts";
 
 const sha = (b: Buffer) => createHash("sha256").update(b).digest("hex");
 const picture = Buffer.from("pretend picture bytes");
@@ -40,6 +41,20 @@ describe("storing the pictures", () => {
     const { store } = memory(true), d = folder();
     await expect(storePictures(d, store)).rejects.toThrow("does not match its fingerprint");
     await expect(storePictures(d, store)).rejects.toThrow("does not match its fingerprint");
+  });
+});
+
+describe("finding an original", () => {
+  it("takes it from Hippius first, and says so", async () => {
+    const { store } = memory(), d = folder();
+    await storePictures(d, store);
+    expect(await findOriginal(sha(picture), store, [])).toEqual({ file: picture, from: "Hippius" });
+  });
+  it("uses the copy kept here when Hippius is off, down, missing it, or has a changed copy", async () => {
+    const d = folder(), down = async () => { throw new Error("Could not reach Hippius (TimeoutError)"); }, spoilt = memory(true).store;
+    await storePictures(d, spoilt).catch(() => undefined);
+    for (const store of [null, { has: down, get: down, put: down }, memory().store, spoilt]) expect(await findOriginal(sha(picture), store, [d])).toEqual({ file: picture, from: "Feederproof" });
+    expect(await findOriginal("0".repeat(64), null, [d])).toBeNull();
   });
 });
 

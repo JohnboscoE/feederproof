@@ -13,7 +13,7 @@ const feeder = (name: string, hours: (number | null)[], extra: Partial<FeederHis
 const data: AppData = {
   feeders: [feeder("AWKA TR1, 15MVA 33KV/11KV", [14, 11, 14, 24]), feeder("LONG 11KV", [9, 9, 9, 9]), feeder("HELD 11KV", [9, 9, null, 9]), feeder("SPOILT 11KV", [9, 9, 9, 9], { days: days([9, 9, 9, 9], spoilt) }), feeder("LOST 11KV", [9], { days: days([9], lost) })],
   forecasts: [{ feeder: "LONG 11KV", target: "2026-12-23", chance: 0.8, guess: true, askedAt: "2026-12-22T09:00:00Z" }, { feeder: "LONG 11KV", target: "2026-12-20", chance: 0.1, guess: true, askedAt: "2026-12-19T09:00:00Z" }],
-  picture: async (s) => (s === sha ? good : s === spoilt ? Buffer.from("changed") : null),
+  picture: async (s) => (s === sha ? { file: good, from: "Hippius" } : s === spoilt ? { file: Buffer.from("changed"), from: "Hippius" } : null),
 };
 let server: http.Server, base = "";
 beforeAll(async () => { server = http.createServer(createApp(async () => data)); await new Promise<void>((r) => server.listen(0, "127.0.0.1", r)); base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`; });
@@ -52,6 +52,7 @@ describe("the server", () => {
   it("shows a picture only while it still matches its fingerprint", async () => {
     const ok = await fetch(`${base}/api/pictures/${sha}`);
     expect(Buffer.from(await ok.arrayBuffer())).toEqual(good);
+    expect(ok.headers.get("X-Picture-From")).toBe("Hippius");
     expect(await get(`/api/pictures/${spoilt}`)).toEqual({ status: 502, body: { error: "The stored picture no longer matches its fingerprint, so it is not shown" } });
     expect(await get(`/api/pictures/${lost}`)).toEqual({ status: 404, body: { error: "That picture is not stored" } });
     expect((await get(`/api/pictures/${"d".repeat(64)}`)).status).toBe(404);
