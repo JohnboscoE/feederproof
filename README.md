@@ -8,6 +8,8 @@ Built for the 2026 Bittensor Global Hackathon, Track 3 (Build with Bittensor Sub
 
 **Try it: https://feederproof.vercel.app**
 
+Read [the pitch](docs/pitch.md): who it is for, why it uses Bittensor, and how it can grow.
+
 ## For readers outside Nigeria
 
 - **EEDC** is the Enugu Electricity Distribution Company. It delivers electricity to homes and businesses in five South-East states: Abia, Anambra, Ebonyi, Enugu and Imo.
