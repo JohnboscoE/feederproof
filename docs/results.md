@@ -32,3 +32,4 @@ Notes on 26 December:
 | Date | Store | Picture | Result |
 |---|---|---|---|
 | 2026-12-26 | Hippius, Bittensor subnet 75 | `eedc-2026-12-22.png`, 829,213 bytes | Stored, read back, and the SHA-256 matched: `6dcf10e08e1f639f69aa2c5bb3c421fab512f159f21c7e65ec9793c4c1d8388b`. A second run found it there and sent nothing |
+| 2026-12-27 | Hippius, Bittensor subnet 75 | the same picture, fetched by the live site | Three requests out of three were served from Hippius, and the SHA-256 matched. The site's key can read but not add or delete: both were refused with 403 |

@@ -20,7 +20,7 @@ Built for the 2026 Bittensor Global Hackathon, Track 3 (Build with Bittensor Sub
 
 ![The picture is read by a vision model and by offline OCR, checked, then tested against the 20-hour rule](docs/architecture.png)
 
-Dashed boxes are planned and not built yet. The Chutes step is built but has not had a real run.
+The Chutes and Numinous steps are built, but neither has had a real run yet.
 
 1. **Find the table.** Code finds the rows and columns in the picture and reads the colour of each average.
 2. **Read it twice.** A vision model reads every row. Offline OCR reads it separately.
@@ -40,8 +40,8 @@ Every scored run is listed in [docs/results.md](docs/results.md).
 | Chutes (subnet 64) as the reader | Not yet run |
 | Joining several pictures | Built. It holds any day the pictures disagree on, and checks new days against the rise in the month's total. Tested with made-up tables, because only one day's picture has been saved so far |
 | Forecast (Numinous, subnet 6) | Built, and tested only against a pretend server. No real forecast has been made yet |
-| Evidence store (Hippius, subnet 75) | Works. EEDC's original 22 December picture was stored on 26 December and read back unchanged. The app shows that copy, and uses the one in this repo if Hippius cannot be reached |
-| Web app | Live at https://feederproof.vercel.app: search, hours, rule, picture check and complaint letter. The live site shows its own packed copy of the picture for now, not the one on Hippius |
+| Evidence store (Hippius, subnet 75) | Works. EEDC's original 22 December picture was stored on 26 December and read back unchanged. The live site gets the picture from there with a read-only key, and uses its own packed copy if Hippius cannot be reached |
+| Web app | Live at https://feederproof.vercel.app: search, hours, rule, picture check and complaint letter. |
 
 ## Run it
 
