@@ -33,9 +33,10 @@ export function App() {
       <header>
         <p className="brand">Feederproof</p>
         <h1 ref={title} tabIndex={-1}>Did your feeder get its 20 hours?</h1>
-        <p className="intro">Band A customers pay for at least 20 hours of light a day. EEDC publishes the real hours only as a picture. We read that picture for you.</p>
+        <p className="intro">EEDC is the electricity company for Nigeria's South-East. Its Band A customers pay a higher price for at least 20 hours of power a day, but EEDC publishes the real hours only as a picture. We read that picture for you.</p>
         {list && !list.feeders.length && <p className="latest">No figures are saved yet. Come back after EEDC's next picture is read.</p>}
         {list?.throughDay && <p className="latest">Latest figures from EEDC: {day(list.throughDay, { day: "numeric", month: "long", year: "numeric" })}</p>}
+        <Words />
         <form role="search" onSubmit={(e) => { e.preventDefault(); if (found[0]) choose(found[0].name); }}>
           <label htmlFor="find">Find your feeder</label>
           <input id="find" type="search" autoComplete="off" placeholder="Type part of its name, such as Awka" value={typed} onChange={(e) => setTyped(e.target.value)} />
@@ -54,6 +55,25 @@ export function App() {
       </main>
       <footer><p>Figures come from <a href={PAGE}>EEDC's Band A table</a>. Feederproof is independent and is not part of EEDC.</p></footer>
     </>
+  );
+}
+
+/** For readers who don't know Nigeria's electricity system. */
+function Words() {
+  return (
+    <details className="words">
+      <summary>Not from Nigeria? What these words mean</summary>
+      <dl>
+        <dt>EEDC</dt>
+        <dd>Enugu Electricity Distribution Company. It delivers electricity to homes and businesses in five states: Abia, Anambra, Ebonyi, Enugu and Imo. Other companies serve the rest of the country, such as Ikeja Electric (IKEDC) in Lagos. Feederproof covers EEDC first.</dd>
+        <dt>Feeder</dt>
+        <dd>The power line that supplies an area. People on the same feeder usually have power, or lose it, together. The 11KV or 33KV in its name is the line's voltage.</dd>
+        <dt>Band A</dt>
+        <dd>Feeders are sorted into bands by the least power they should get each day: A is 20 hours, B is 16, C is 12, D is 8 and E is 4. Band A customers pay the highest price.</dd>
+        <dt>NERC</dt>
+        <dd>The Nigerian Electricity Regulatory Commission, the national regulator. <a href={ORDER}>Its order</a> tells EEDC to publish Band A supply hours on its website every day, and says what must happen after short days.</dd>
+      </dl>
+    </details>
   );
 }
 
@@ -76,7 +96,7 @@ function Feeder({ f }: { f: Detail }) {
         <h2>{f.name}</h2>
         <p className="verdict">{f.bandA ? verdict(f) : "EEDC does not mark this feeder as Band A, so the 20-hour rule is not applied"}</p>
         <ol className="street" ref={street}>{f.days.map((d) => <Building key={d.date} d={d} />)}</ol>
-        <p className="key">Each lit window is one hour of light that day. EEDC publishes the total, not which hours. The line marks 20 hours.</p>
+        <p className="key">Each lit window is one hour of electricity that day. EEDC publishes the total, not which hours. The line marks 20 hours.</p>
       </section>
 
       {held.length > 0 && <section><h3>Unknown days</h3><ul className="held">{held.map((d) => <li key={d.date}>{day(d.date)}: {d.why}.</li>)}</ul><p>An unknown day is never counted as short.</p></section>}

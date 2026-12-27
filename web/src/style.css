@@ -19,6 +19,10 @@ label { display: block; font-weight: 650; margin-bottom: 0.35rem; }
 input, textarea { width: 100%; font: inherit; color: inherit; background: #fff; border: 2px solid var(--ink); border-radius: 0.4rem; padding: 0.7rem 0.85rem; }
 input::placeholder { color: #566a7b; }
 textarea { font-size: 1rem; line-height: 1.5; resize: vertical; margin-top: 1rem; }
+.words { margin-top: 1rem; max-width: 38rem; }
+.words summary { font-weight: 650; cursor: pointer; }
+.words dt { font-weight: 700; margin-top: 0.85rem; }
+.words dd { margin: 0; }
 .results { list-style: none; padding: 0; margin-top: 0.5rem; }
 .results button { display: flex; justify-content: space-between; gap: 1rem; width: 100%; text-align: left; background: none; color: inherit; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; padding: 0.7rem 0.25rem; font: inherit; font-stretch: 88%; cursor: pointer; }
 .results button:hover { background: #fff; }

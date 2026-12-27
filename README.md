@@ -1,12 +1,20 @@
 # Feederproof
 
-**EEDC publishes how many hours of light each Band A feeder got, but only as a picture. Feederproof turns that picture into figures you can search and check against the 20-hour rule.**
+**EEDC, the electricity company for Nigeria's South-East, publishes how many hours of power each Band A area got, but only as a picture. Feederproof turns that picture into figures you can search and check against the 20-hour rule.**
 
 In EEDC's table for 1 to 21 December 2026, 88 of the 130 Band A feeders averaged under 20 hours a day, and 79 averaged under 18. A good average can also hide bad days: UNN 11KV averaged 20.57 hours and shows green, but had 14, 11 and 14 hours on 18, 19 and 20 December.
 
 Built for the 2026 Bittensor Global Hackathon, Track 3 (Build with Bittensor Subnets).
 
 **Try it: https://feederproof.vercel.app**
+
+## For readers outside Nigeria
+
+- **EEDC** is the Enugu Electricity Distribution Company. It delivers electricity to homes and businesses in five South-East states: Abia, Anambra, Ebonyi, Enugu and Imo.
+- **Ikeja Electric (IKEDC)** does the same job in part of Lagos. It publishes notices about the Band A feeders that fell short, and this project uses some of them as test data. The live app covers EEDC only.
+- **A feeder** is the power line that supplies an area. People on the same feeder usually have power, or lose it, together. The 11KV or 33KV in its name is the line's voltage.
+- **Bands** sort feeders by the least power they should get each day: 20 hours for Band A, 16 for B, 12 for C, 8 for D and 4 for E. Band A customers pay the highest price.
+- **NERC**, the Nigerian Electricity Regulatory Commission, is the national regulator. Its order tells EEDC to publish Band A supply hours on its website every day. After two short days in a row, EEDC must publish an explanation. After seven, the feeder must be downgraded.
 
 ## How it works
 
@@ -66,6 +74,7 @@ To open the web app, run `npm run build`, then `npm start`, and go to http://127
 ## Sources
 
 - [EEDC Band A feeder availability](https://enugudisco.com/index.php/feeder-compliance/band-a-feeder-availability), updated 22 December 2026
-- [NERC's April 2025 order for EEDC](https://nerc.gov.ng/wp-content/uploads/2025/04/EEDC-MYTO-APR-2025.pdf)
+- [NERC's April 2025 order for EEDC](https://nerc.gov.ng/wp-content/uploads/2025/04/EEDC-MYTO-APR-2025.pdf): section 10 for the publishing and short-day rules, and its feeder lists for the hours in each band
+- [KPMG on the Band A price rise of April 2024](https://kpmg.com/ng/en/insights/2024/04/macroeconomic-snapshot-17th-april-2024.html)
 - [Ikeja Electric public notices](https://www.ikejaelectric.com/public-notice-609/), used as test data
 - The answer key in `fixtures/` was typed from the picture. OCR of EEDC's original file agrees with 651 of its 675 figures, and a vision model agrees with all 675. No person has checked the rest yet.
