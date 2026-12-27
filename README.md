@@ -6,6 +6,8 @@ In EEDC's table for 1 to 21 December 2026, 88 of the 130 Band A feeders averaged
 
 Built for the 2026 Bittensor Global Hackathon, Track 3 (Build with Bittensor Subnets).
 
+**Try it: https://feederproof.vercel.app**
+
 ## How it works
 
 ![The picture is read by a vision model and by offline OCR, checked, then tested against the 20-hour rule](docs/architecture.png)
@@ -31,7 +33,7 @@ Every scored run is listed in [docs/results.md](docs/results.md).
 | Joining several pictures | Built. It holds any day the pictures disagree on, and checks new days against the rise in the month's total. Tested with made-up tables, because only one day's picture has been saved so far |
 | Forecast (Numinous, subnet 6) | Built, and tested only against a pretend server. No real forecast has been made yet |
 | Evidence store (Hippius, subnet 75) | Works. EEDC's original 22 December picture was stored on 26 December and read back unchanged. The app shows that copy, and uses the one in this repo if Hippius cannot be reached |
-| Web app | Works on a laptop: search, hours, rule, picture check and complaint letter. Not online yet |
+| Web app | Live at https://feederproof.vercel.app: search, hours, rule, picture check and complaint letter. The live site shows its own packed copy of the picture for now, not the one on Hippius |
 
 ## Run it
 

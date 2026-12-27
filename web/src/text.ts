@@ -36,6 +36,13 @@ export function firstToShow(feeders: Summary[]): string | null {
   return (hidden[0] ?? feeders[0])?.name ?? null;
 }
 
+/** Band A feeders short on every day shown. An unknown day is never counted as short, so the count may be too low, and then it says so. */
+export function alwaysShort(all: Summary[]): { feeders: Summary[]; text: string } {
+  const bandA = all.filter((f) => f.bandA), feeders = bandA.filter((f) => f.hours.every((h) => h !== null && h < 20));
+  const maybe = bandA.some((f) => f.hours.includes(null) && f.hours.every((h) => h === null || h < 20)), one = feeders.length === 1;
+  return { feeders, text: `${maybe ? "At least " : ""}${feeders.length} Band A ${one ? "feeder was" : "feeders were"} under 20 hours on all of the last ${feeders[0]?.hours.length ?? 0} days` };
+}
+
 /** Every word typed must appear, so "awka 33" finds "AWKA TR1, 15MVA 33KV/11KV". */
 export function search(feeders: Summary[], typed: string): Summary[] {
   const words = typed.toUpperCase().split(/\s+/).filter(Boolean);

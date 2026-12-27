@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Building } from "./Building.tsx";
-import { day, firstToShow, ruleText, search, verdict, type Detail, type Summary } from "./text.ts";
+import { alwaysShort, day, firstToShow, ruleText, search, verdict, type Detail, type Summary } from "./text.ts";
 
 const PAGE = "https://enugudisco.com/index.php/feeder-compliance/band-a-feeder-availability";
 const ORDER = "https://nerc.gov.ng/wp-content/uploads/2025/04/EEDC-MYTO-APR-2025.pdf";
@@ -26,7 +26,7 @@ export function App() {
   useEffect(() => { const back = () => setName(inAddress() ?? (list ? firstToShow(list.feeders) : null)); addEventListener("popstate", back); return () => removeEventListener("popstate", back); }, [list]);
 
   const choose = (n: string) => { history.pushState(null, "", `?feeder=${encodeURIComponent(n)}`); setName(n); setTyped(""); title.current?.focus(); };
-  const found = search(list?.feeders ?? [], typed), always = (list?.feeders ?? []).filter((f) => f.bandA && f.hours.every((h) => h !== null && h < 20));
+  const found = search(list?.feeders ?? [], typed), always = alwaysShort(list?.feeders ?? []);
 
   return (
     <>
@@ -45,10 +45,10 @@ export function App() {
       <main>
         {problem && <div className="problem" role="alert"><p>{problem}. {problem.startsWith("No feeder") ? "Search for it above." : "Check your connection."}</p><button onClick={() => { setProblem(""); setAttempt((n) => n + 1); }}>Try again</button></div>}
         {feeder && <Feeder key={feeder.name} f={feeder} />}
-        {always.length > 0 && (
+        {always.feeders.length > 0 && (
           <details className="always">
-            <summary>{always.length} Band A feeders were under 20 hours on all of the last {always[0].hours.length} days</summary>
-            <Results feeders={always} more={0} choose={(n) => { choose(n); scrollTo({ top: 0 }); }} />
+            <summary>{always.text}</summary>
+            <Results feeders={always.feeders} more={0} choose={(n) => { choose(n); scrollTo({ top: 0 }); }} />
           </details>
         )}
       </main>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { checkDays } from "../src/rules.ts";
-import { firstToShow, ruleText, search, verdict, type Summary } from "../web/src/text.ts";
+import { alwaysShort, firstToShow, ruleText, search, verdict, type Summary } from "../web/src/text.ts";
 
 const say = (hours: (number | null)[], runMayBeLonger = false) => verdict({ days: hours.map((value, i) => ({ date: `2026-12-${10 + i}`, value, seen: [] })), run: checkDays(hours), runMayBeLonger });
 const f = (name: string, hours: number[], average: number, extra: Partial<Summary> = {}): Summary => ({ name, subco: "FIRSTPOWER", bandA: true, hours, currentRun: 0, average, ...extra });
@@ -22,4 +22,17 @@ it("finds a feeder from any of its words, in any case", () => {
   const all = [f("AWKA TR1, 15MVA 33KV/11KV", [9], 9), f("AWKA ROAD 11KV", [9], 9)];
   expect(search(all, "awka 33").map((x) => x.name)).toEqual(["AWKA TR1, 15MVA 33KV/11KV"]);
   expect([search(all, "  "), search(all, "lagos")]).toEqual([[], []]);
+});
+describe("counting the feeders that were short every day", () => {
+  const of = (name: string, hours: (number | null)[], bandA = true): Summary => ({ name, subco: "FIRSTPOWER", bandA, hours, currentRun: 0, average: null });
+  it("gives a plain count when every figure is known", () => {
+    const r = alwaysShort([of("A", [9, 9]), of("B", [9, 20]), of("C", [9, 9], false)]);
+    expect([r.feeders.map((x) => x.name), r.text]).toEqual([["A"], "1 Band A feeder was under 20 hours on all of the last 2 days"]);
+  });
+  it("says at least when an unknown day could add one more", () => {
+    expect(alwaysShort([of("A", [9, 9]), of("B", [9, 9]), of("C", [9, null])]).text).toBe("At least 2 Band A feeders were under 20 hours on all of the last 2 days");
+  });
+  it("does not say at least when the unknown day changes nothing", () => {
+    expect(alwaysShort([of("A", [9, 9]), of("B", [22, null]), of("C", [9, null], false)]).text).toBe("1 Band A feeder was under 20 hours on all of the last 2 days");
+  });
 });
