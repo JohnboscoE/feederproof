@@ -26,7 +26,7 @@ export async function findOriginal(sha256: string, store: Store | null, dirs: st
       console.error(`The copy of ${sha256} on Hippius does not match its fingerprint`);
     }
   } catch (e) { console.error((e as Error).message); }
-  for (const dir of dirs) for (const f of (await fs.readdir(dir)).filter((n) => /\.(png|jpe?g)$/i.test(n))) {
+  for (const dir of dirs) for (const f of (await fs.readdir(dir).catch((): string[] => [])).filter((n) => /\.(png|jpe?g)$/i.test(n))) {
     const file = await fs.readFile(path.join(dir, f));
     if (matches(file, sha256)) return { file, from: "Feederproof" };
   }

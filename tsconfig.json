@@ -4,5 +4,5 @@
     "strict": true, "noUncheckedIndexedAccess": false, "skipLibCheck": true,
     "allowImportingTsExtensions": true, "noEmit": true, "types": ["node", "vite/client"], "jsx": "react-jsx"
   },
-  "include": ["src", "test", "web"], "exclude": ["web/dist"]
+  "include": ["src", "test", "web", "deploy"], "exclude": ["web/dist"]
 }
