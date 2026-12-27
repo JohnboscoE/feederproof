@@ -31,14 +31,14 @@ export function openStore(env: Record<string, string | undefined>): Store | null
   };
 }
 
-/** Sends each of EEDC's pictures once, then reads it back and compares fingerprints. Nothing else in the folder is sent. */
-export async function storePictures(dir: string, store: Store): Promise<string[]> {
+/** Sends each of EEDC's pictures once, then reads it back and compares fingerprints. Nothing else in the folder is sent. With recheck off, a picture that is already there is not downloaded again. */
+export async function storePictures(dir: string, store: Store, recheck = true): Promise<string[]> {
   const out: string[] = [];
   for (const file of (await fs.readdir(dir)).filter((f) => /^eedc-.*\.(png|jpg)$/.test(f)).sort()) {
     const picture = await fs.readFile(path.join(dir, file)), sha256 = fingerprint(picture), name = sha256 + path.extname(file);
     const had = await store.has(name);
     if (!had) await store.put(name, picture);
-    if (!matches(await store.get(name), sha256)) throw new Error(`The stored copy of ${file} does not match its fingerprint`);
+    if ((!had || recheck) && !matches(await store.get(name), sha256)) throw new Error(`The stored copy of ${file} does not match its fingerprint`);
     out.push(had ? `already stored ${file}` : `stored ${file} as ${name}`);
   }
   return out;

@@ -3,6 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { openStore, storePictures, type Store } from "./evidence.ts";
 
 const PAGE = "https://enugudisco.com/index.php/feeder-compliance/band-a-feeder-availability";
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
@@ -36,6 +37,19 @@ export async function collect(dir: string, get: Get, now: Date): Promise<string>
   return `saved ${file}`;
 }
 
+/** One daily run: save EEDC's picture, then copy to Hippius whatever is not there yet. A fault in one half does not stop the other. */
+export async function daily(dir: string, get: Get, now: Date, store: Store | null): Promise<string> {
+  const saved = await collect(dir, get, now).catch((e: Error) => e), said = saved instanceof Error ? saved.message : saved;
+  let copied = "";
+  if (store) {
+    const lines = await storePictures(dir, store, false).catch((e: Error) => { throw new Error(`${said}, but not copied: ${e.message}`); });
+    const sent = lines.filter((l) => l.startsWith("stored")).length;
+    copied = sent ? `; copied ${sent} to Hippius` : `; all ${lines.length} on Hippius`;
+  }
+  if (saved instanceof Error) throw new Error(said + copied);
+  return said + copied;
+}
+
 const download: Get = async (url) => {
   const res = await fetch(url, { signal: AbortSignal.timeout(90_000) });
   if (!res.ok) throw new Error(`EEDC's site answered ${res.status}`);
@@ -45,8 +59,10 @@ const download: Get = async (url) => {
 /** Tries a few times, because the site or the network may be down for a moment. Every run is written to data/collect.log. */
 async function main() {
   const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+  try { process.loadEnvFile(path.join(root, ".env")); } catch { /* no .env file */ }
+  const store = openStore(process.env);
   for (let attempt = 1; attempt <= 4; attempt++) {
-    const result = await collect(path.join(root, "pictures"), download, new Date()).catch((e: Error) => e);
+    const result = await daily(path.join(root, "pictures"), download, new Date(), store).catch((e: Error) => e);
     const line = `${new Date().toISOString()} ${result instanceof Error ? `FAILED (try ${attempt} of 4): ${result.message}` : result}`;
     console.log(line);
     await fs.appendFile(path.join(root, "data", "collect.log"), line + "\n");

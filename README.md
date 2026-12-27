@@ -51,7 +51,7 @@ To open the web app, run `npm run build`, then `npm start`, and go to http://127
 
 `npm run forecast` lists the questions it would ask Numinous. It asks them only with `--ask` and a number. `npm run store` copies the pictures to Hippius. Both need keys, shown in `.env.example`.
 
-`npm run collect` saves the picture now on EEDC's page into `pictures/`, with the time and its SHA-256 fingerprint, unless it is already there. EEDC's site has refused connections from outside Nigeria, so run it from there.
+`npm run collect` saves the picture now on EEDC's page into `pictures/`, with the time and its SHA-256 fingerprint, unless it is already there. If the Hippius keys are set, it also copies there any picture that is missing. EEDC's site has refused connections from outside Nigeria, so run it from there.
 
 ## Limits
 

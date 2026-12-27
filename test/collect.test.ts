@@ -3,7 +3,8 @@ import os from "node:os";
 import path from "node:path";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { collect, findPicture, type Get } from "../src/collect.ts";
+import { collect, daily, findPicture, type Get } from "../src/collect.ts";
+import type { Store } from "../src/evidence.ts";
 
 const page = (src = "/images/Financials/Band A Feeders 21st December 2026.png", updated = "Last Updated on Tuesday, 22 December 2026 10:12") =>
   `<img src="/templates/printButton.png"><a href="/files/Band A Compensation.xlsx">Compensation</a><p>${updated}</p><img style="display: block" src="${src}" alt="">`;
@@ -48,5 +49,38 @@ describe("saving the picture", () => {
   });
   it("uses the day it was seen when the page has no date", async () => {
     expect(await collect(dir(), site(page(undefined, ""), await picture(10)), now)).toBe("saved eedc-seen-2026-12-23.png");
+  });
+});
+
+describe("the daily run", () => {
+  const now = new Date("2026-12-23T08:00:00Z"), dir = () => fs.mkdtempSync(path.join(os.tmpdir(), "feederproof-"));
+  const hippius = () => {
+    const files = new Map<string, Buffer>(), done: string[] = [], state = { down: false };
+    const step = (what: string) => { if (state.down) throw new Error("Could not reach Hippius (ENOTFOUND)"); done.push(what); };
+    const store: Store = { has: async (n) => { step("has"); return files.has(n); }, get: async (n) => { step("get"); return files.get(n)!; }, put: async (n, b) => { step("put"); files.set(n, b); } };
+    return { store, done, state };
+  };
+  it("saves a new picture and copies it, then only checks that the copy is there", async () => {
+    const d = dir(), get = site(page(), await picture(10)), h = hippius();
+    expect(await daily(d, get, now, h.store)).toBe("saved eedc-2026-12-22.png; copied 1 to Hippius");
+    expect(h.done).toEqual(["has", "put", "get"]);
+    expect(await daily(d, get, now, h.store)).toBe("nothing new, already have eedc-2026-12-22.png; all 1 on Hippius");
+    expect(h.done).toEqual(["has", "put", "get", "has"]);
+  });
+  it("keeps the picture when Hippius is down, says so, and copies it on the next run", async () => {
+    const d = dir(), get = site(page(), await picture(10)), h = hippius();
+    h.state.down = true;
+    await expect(daily(d, get, now, h.store)).rejects.toThrow("saved eedc-2026-12-22.png, but not copied: Could not reach Hippius (ENOTFOUND)");
+    expect(fs.existsSync(path.join(d, "eedc-2026-12-22.png"))).toBe(true);
+    h.state.down = false;
+    expect(await daily(d, get, now, h.store)).toBe("nothing new, already have eedc-2026-12-22.png; copied 1 to Hippius");
+  });
+  it("still copies earlier pictures when EEDC's site is down, and reports the site", async () => {
+    const d = dir(), h = hippius(), image = await picture(10);
+    await collect(d, site(page(), image), now);
+    await expect(daily(d, async () => { throw new Error("EEDC's site answered 503"); }, now, h.store)).rejects.toThrow("EEDC's site answered 503; copied 1 to Hippius");
+  });
+  it("only saves when Hippius is not set up", async () => {
+    expect(await daily(dir(), site(page(), await picture(10)), now, null)).toBe("saved eedc-2026-12-22.png");
   });
 });
