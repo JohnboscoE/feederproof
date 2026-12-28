@@ -14,7 +14,8 @@ const inAddress = () => new URLSearchParams(location.search).get("feeder");
 export function App() {
   const [list, setList] = useState<{ throughDay: string | null; feeders: Summary[] }>(), [name, setName] = useState(inAddress), [feeder, setFeeder] = useState<Detail>();
   const [typed, setTyped] = useState(""), [problem, setProblem] = useState(""), [attempt, setAttempt] = useState(0);
-  const title = useRef<HTMLHeadingElement>(null);
+  /** True once the visitor has picked a feeder, so the answer is brought into view. */
+  const picked = useRef(false);
 
   useEffect(() => { ask<typeof list>("/api/feeders").then((l) => { setList(l); setName((n) => n ?? firstToShow(l!.feeders)); }, (e) => setProblem(e.message)); }, [attempt]);
   useEffect(() => {
@@ -25,14 +26,14 @@ export function App() {
   }, [name, attempt]);
   useEffect(() => { const back = () => setName(inAddress() ?? (list ? firstToShow(list.feeders) : null)); addEventListener("popstate", back); return () => removeEventListener("popstate", back); }, [list]);
 
-  const choose = (n: string) => { history.pushState(null, "", `?feeder=${encodeURIComponent(n)}`); setName(n); setTyped(""); title.current?.focus(); };
+  const choose = (n: string) => { history.pushState(null, "", `?feeder=${encodeURIComponent(n)}`); setName(n); setTyped(""); picked.current = true; if (n === feeder?.name) showAnswer(); };
   const found = search(list?.feeders ?? [], typed), always = alwaysShort(list?.feeders ?? []);
 
   return (
     <>
       <header>
         <p className="brand">Feederproof</p>
-        <h1 ref={title} tabIndex={-1}>Did your area get its 20 hours?</h1>
+        <h1>Did your area get its 20 hours?</h1>
         <p className="intro">EEDC is the electricity company for Nigeria's South-East. Its Band A customers pay a higher price for at least 20 hours of power a day, but EEDC publishes the real hours only as a picture. We read that picture for you.</p>
         {list && !list.feeders.length && <p className="latest">No figures are saved yet. Come back after EEDC's next picture is read.</p>}
         {list?.throughDay && <p className="latest">Latest figures from EEDC: {day(list.throughDay, { day: "numeric", month: "long", year: "numeric" })}</p>}
@@ -46,11 +47,11 @@ export function App() {
       </header>
       <main>
         {problem && <div className="problem" role="alert"><p>{problem}. {problem.startsWith("No feeder") ? "Search for it above." : "Check your connection."}</p><button onClick={() => { setProblem(""); setAttempt((n) => n + 1); }}>Try again</button></div>}
-        {feeder && <Feeder key={feeder.name} f={feeder} />}
+        {feeder && <Feeder key={feeder.name} f={feeder} show={picked.current} />}
         {always.feeders.length > 0 && (
           <details className="always">
             <summary>{always.text}</summary>
-            <Results feeders={always.feeders} more={0} choose={(n) => { choose(n); scrollTo({ top: 0 }); }} />
+            <Results feeders={always.feeders} more={0} choose={choose} />
           </details>
         )}
       </main>
@@ -88,13 +89,20 @@ function Results({ feeders, more, choose }: { feeders: Summary[]; more: number; 
   );
 }
 
-function Feeder({ f }: { f: Detail }) {
+/** Moves to the chosen feeder, for the eye and for a screen reader. */
+function showAnswer() {
+  const heading = document.getElementById("answer");
+  heading?.focus({ preventScroll: true });
+  heading?.closest("section")?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
+function Feeder({ f, show }: { f: Detail; show: boolean }) {
   const street = useRef<HTMLOListElement>(null), held = f.days.filter((d) => d.value === null), last = f.days[f.days.length - 1], proof = [...last.seen].pop();
-  useEffect(() => { street.current?.scrollTo({ left: street.current.scrollWidth }); }, []);
+  useEffect(() => { street.current?.scrollTo({ left: street.current.scrollWidth }); if (show) showAnswer(); }, []);
   return (
     <article>
       <section className="night">
-        <h2>{f.name}</h2>
+        <h2 id="answer" tabIndex={-1}>{f.name}</h2>
         {f.place && <p className="serves">Serves {serves(f.place)}</p>}
         <p className="verdict">{f.bandA ? verdict(f) : "EEDC does not mark this feeder as Band A, so the 20-hour rule is not applied"}</p>
         <ol className="street" ref={street}>{f.days.map((d) => <Building key={d.date} d={d} />)}</ol>

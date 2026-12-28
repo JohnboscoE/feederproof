@@ -7,7 +7,7 @@ export function Building({ d }: { d: HistoryDay }) {
   return (
     <li className="day">
       <div className="building" aria-hidden="true">{windows.map((w) => <i key={w.hour} className={w.look} style={{ animationDelay: `${w.hour * 22}ms` }} />)}</div>
-      <strong>{d.value === null ? "Unknown" : <>{d.value}<small> {d.value === 1 ? "hour" : "hours"}</small></>}</strong>
+      <strong className={d.value === null ? "no-figure" : undefined}>{d.value === null ? "Unknown" : <>{d.value}<small> {d.value === 1 ? "hour" : "hours"}</small></>}</strong>
       <time dateTime={d.date}>{day(d.date, { weekday: "short", day: "numeric", month: "short" })}</time>
     </li>
   );
