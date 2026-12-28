@@ -25,7 +25,7 @@ export async function packageServer(out: string): Promise<void> {
     entryPoints: [path.join(root, "src/hosted.ts")], outfile: path.join(out, "index.mjs"), bundle: true, platform: "node", format: "esm", target: "node22", logLevel: "error",
     banner: { js: 'import { createRequire } from "node:module"; const require = createRequire(import.meta.url);' },
   });
-  for (const [dir, wanted] of [["data", /^(forecasts|\d{4}-\d\d-\d\d\..+)\.json$/], ["pictures", /^eedc-.+\.(png|jpg)$/]] as const) {
+  for (const [dir, wanted] of [["data", /^((forecasts|\d{4}-\d\d-\d\d\..+)\.json|areas\.csv)$/], ["pictures", /^eedc-.+\.(png|jpg)$/]] as const) {
     await fs.mkdir(path.join(out, dir), { recursive: true });
     for (const f of (await fs.readdir(path.join(root, dir))).filter((n) => wanted.test(n))) await fs.copyFile(path.join(root, dir, f), path.join(out, dir, f));
   }

@@ -13,6 +13,7 @@ const feeder = (name: string, hours: (number | null)[], extra: Partial<FeederHis
 const data: AppData = {
   feeders: [feeder("AWKA TR1, 15MVA 33KV/11KV", [14, 11, 14, 24]), feeder("LONG 11KV", [9, 9, 9, 9]), feeder("HELD 11KV", [9, 9, null, 9]), feeder("SPOILT 11KV", [9, 9, 9, 9], { days: days([9, 9, 9, 9], spoilt) }), feeder("LOST 11KV", [9], { days: days([9], lost) })],
   forecasts: [{ feeder: "LONG 11KV", target: "2026-12-23", chance: 0.8, guess: true, askedAt: "2026-12-22T09:00:00Z" }, { feeder: "LONG 11KV", target: "2026-12-20", chance: 0.1, guess: true, askedAt: "2026-12-19T09:00:00Z" }],
+  places: new Map([["LONG 11KV", { district: "Ogbaru", town: "Onitsha", areas: "Orange Drugs, Ogbo Abada" }]]),
   picture: async (s) => (s === sha ? { file: good, from: "Hippius" } : s === spoilt ? { file: Buffer.from("changed"), from: "Hippius" } : null),
 };
 let server: http.Server, base = "";
@@ -25,7 +26,8 @@ describe("the server", () => {
     const { body } = await get("/api/feeders");
     expect(body.throughDay).toBe("2026-12-21");
     expect(body.feeders).toHaveLength(5);
-    expect(body.feeders[1]).toEqual({ name: "LONG 11KV", subco: "FIRSTPOWER", bandA: true, hours: [9, 9, 9, 9], currentRun: 4, average: 15.5 });
+    expect(body.feeders[1]).toEqual({ name: "LONG 11KV", subco: "FIRSTPOWER", bandA: true, hours: [9, 9, 9, 9], currentRun: 4, average: 15.5, place: { district: "Ogbaru", town: "Onitsha", areas: "Orange Drugs, Ogbo Abada" } });
+    expect(body.feeders[2].place).toBeNull();
   });
   it("finds a feeder with a comma, a slash and a different case", async () => {
     const { status, body } = await get(`/api/feeders/${encodeURIComponent("awka tr1, 15mva 33kv/11kv")}`);
@@ -38,7 +40,7 @@ describe("the server", () => {
     expect((await get("/api/other")).status).toBe(404);
   });
   it("says a run may be longer when it reaches back to the first saved day", async () => {
-    expect((await get("/api/feeders/LONG 11KV")).body).toMatchObject({ runMayBeLonger: true, run: { currentRun: 4 } });
+    expect((await get("/api/feeders/LONG 11KV")).body).toMatchObject({ runMayBeLonger: true, run: { currentRun: 4 }, place: { town: "Onitsha" } });
   });
   it("shows a held day as unknown, with both figures and the reason", async () => {
     const { body } = await get("/api/feeders/HELD 11KV");

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Building } from "./Building.tsx";
-import { alwaysShort, day, firstToShow, ruleText, search, verdict, type Detail, type Summary } from "./text.ts";
+import { alwaysShort, day, firstToShow, ruleText, search, serves, verdict, type Detail, type Summary } from "./text.ts";
 
 const PAGE = "https://enugudisco.com/index.php/feeder-compliance/band-a-feeder-availability";
 const ORDER = "https://nerc.gov.ng/wp-content/uploads/2025/04/EEDC-MYTO-APR-2025.pdf";
@@ -32,14 +32,15 @@ export function App() {
     <>
       <header>
         <p className="brand">Feederproof</p>
-        <h1 ref={title} tabIndex={-1}>Did your feeder get its 20 hours?</h1>
+        <h1 ref={title} tabIndex={-1}>Did your area get its 20 hours?</h1>
         <p className="intro">EEDC is the electricity company for Nigeria's South-East. Its Band A customers pay a higher price for at least 20 hours of power a day, but EEDC publishes the real hours only as a picture. We read that picture for you.</p>
         {list && !list.feeders.length && <p className="latest">No figures are saved yet. Come back after EEDC's next picture is read.</p>}
         {list?.throughDay && <p className="latest">Latest figures from EEDC: {day(list.throughDay, { day: "numeric", month: "long", year: "numeric" })}</p>}
         <Words />
         <form role="search" onSubmit={(e) => { e.preventDefault(); if (found[0]) choose(found[0].name); }}>
-          <label htmlFor="find">Find your feeder</label>
-          <input id="find" type="search" autoComplete="off" placeholder="Type part of its name, such as Awka" value={typed} onChange={(e) => setTyped(e.target.value)} />
+          <label htmlFor="find">Find your area or feeder</label>
+          <input id="find" type="search" autoComplete="off" aria-describedby="hint" placeholder="Type your area, such as Nkwelle" value={typed} onChange={(e) => setTyped(e.target.value)} />
+          <p id="hint" className="hint">An area can have more than one feeder. If you're not sure which is yours, ask EEDC.</p>
           {typed.trim() && <Results feeders={found.slice(0, 8)} more={found.length - 8} choose={choose} />}
         </form>
       </header>
@@ -78,10 +79,10 @@ function Words() {
 }
 
 function Results({ feeders, more, choose }: { feeders: Summary[]; more: number; choose: (name: string) => void }) {
-  if (!feeders.length) return <p className="none" role="status">No feeder has that name. Try one word, such as the town.</p>;
+  if (!feeders.length) return <p className="none" role="status">No area or feeder matches that. Try one word, such as the town.</p>;
   return (
     <ul className="results">
-      {feeders.map((f) => <li key={f.name}><button type="button" onClick={() => choose(f.name)}><span>{f.name}</span><span className="hours">{f.hours.map((h) => h ?? "?").join(", ")}</span></button></li>)}
+      {feeders.map((f) => <li key={f.name}><button type="button" onClick={() => choose(f.name)}><span>{f.name}{f.place && <small>{serves(f.place)}</small>}</span><span className="hours">{f.hours.map((h) => h ?? "?").join(", ")}</span></button></li>)}
       {more > 0 && <li className="none">{more} more. Keep typing to narrow it down.</li>}
     </ul>
   );
@@ -94,6 +95,7 @@ function Feeder({ f }: { f: Detail }) {
     <article>
       <section className="night">
         <h2>{f.name}</h2>
+        {f.place && <p className="serves">Serves {serves(f.place)}</p>}
         <p className="verdict">{f.bandA ? verdict(f) : "EEDC does not mark this feeder as Band A, so the 20-hour rule is not applied"}</p>
         <ol className="street" ref={street}>{f.days.map((d) => <Building key={d.date} d={d} />)}</ol>
         <p className="key">Each lit window is one hour of electricity that day. EEDC publishes the total, not which hours. The line marks 20 hours.</p>

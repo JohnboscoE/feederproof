@@ -43,7 +43,7 @@ Every scored run is listed in [docs/results.md](docs/results.md).
 | Joining several pictures | Built. It holds any day the pictures disagree on, and checks new days against the rise in the month's total. Tested with made-up tables, because only one day's picture has been saved so far |
 | Forecast (Numinous, subnet 6) | Built, and tested only against a pretend server. No real forecast has been made yet |
 | Evidence store (Hippius, subnet 75) | Works. EEDC's original 22 December picture was stored on 26 December and read back unchanged. The live site gets the picture from there with a read-only key, and uses its own packed copy if Hippius cannot be reached |
-| Web app | Live at https://feederproof.vercel.app: search, hours, rule, picture check and complaint letter. |
+| Web app | Live at https://feederproof.vercel.app: search by area or feeder, hours, rule, picture check and complaint letter |
 
 ## Run it
 
@@ -79,4 +79,5 @@ To open the web app, run `npm run build`, then `npm start`, and go to http://127
 - [NERC's April 2025 order for EEDC](https://nerc.gov.ng/wp-content/uploads/2025/04/EEDC-MYTO-APR-2025.pdf): section 10 for the publishing and short-day rules, and its feeder lists for the hours in each band
 - [KPMG on the Band A price rise of April 2024](https://kpmg.com/ng/en/insights/2024/04/macroeconomic-snapshot-17th-april-2024.html)
 - [Ikeja Electric public notices](https://www.ikejaelectric.com/public-notice-609/), used as test data
+- The areas in `data/areas.csv` were typed from the same picture and compared with OCR: 113 of 135 rows matched exactly, and the rest were checked by eye
 - The answer key in `fixtures/` was typed from the picture. OCR of EEDC's original file agrees with 651 of its 675 figures, and a vision model agrees with all 675. No person has checked the rest yet.

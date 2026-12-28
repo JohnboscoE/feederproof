@@ -1,9 +1,10 @@
 import type { HistoryDay } from "../../src/history.ts";
+import type { Place } from "../../src/places.ts";
 import type { DayCheck } from "../../src/rules.ts";
 
-export type Summary = { name: string; subco: string; bandA: boolean; hours: (number | null)[]; currentRun: number; average: number | null };
+export type Summary = { name: string; subco: string; bandA: boolean; hours: (number | null)[]; currentRun: number; average: number | null; place: Place | null };
 export type Detail = {
-  name: string; subco: string; bandA: boolean; days: HistoryDay[]; average: { value: number; throughDay: string } | null;
+  name: string; subco: string; bandA: boolean; place: Place | null; days: HistoryDay[]; average: { value: number; throughDay: string } | null;
   run: DayCheck; runMayBeLonger: boolean; ownRegulator: boolean; dayRule: string | null; averageRule: string | null;
   forecast: { target: string; chance: number; askedAt: string } | null; complaint: string | null;
 };
@@ -43,8 +44,17 @@ export function alwaysShort(all: Summary[]): { feeders: Summary[]; text: string 
   return { feeders, text: `${maybe ? "At least " : ""}${feeders.length} Band A ${one ? "feeder was" : "feeders were"} under 20 hours on all of the last ${feeders[0]?.hours.length ?? 0} days` };
 }
 
-/** Every word typed must appear, so "awka 33" finds "AWKA TR1, 15MVA 33KV/11KV". */
+const plain = (s: string) => s.toUpperCase().replace(/\./g, "");
+
+/** Every word typed must appear in the feeder's name, areas, town or district. Matches in the name come first. */
 export function search(feeders: Summary[], typed: string): Summary[] {
-  const words = typed.toUpperCase().split(/\s+/).filter(Boolean);
-  return words.length ? feeders.filter((f) => words.every((w) => f.name.toUpperCase().includes(w))) : [];
+  const words = plain(typed).split(/\s+/).filter(Boolean), has = (text: string) => words.every((w) => plain(text).includes(w));
+  if (!words.length) return [];
+  const found = feeders.filter((f) => has([f.name, f.place?.areas, f.place?.town, f.place?.district].join(" ")));
+  return [...found.filter((f) => has(f.name)), ...found.filter((f) => !has(f.name))];
+}
+
+/** "Nkwelle, Amachalla, Umuzocha, in Awka" */
+export function serves(p: Place): string {
+  return p.areas.toUpperCase().includes(p.town.toUpperCase()) ? p.areas : `${p.areas}, in ${p.town}`;
 }

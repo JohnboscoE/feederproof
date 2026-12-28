@@ -6,22 +6,23 @@ import { matches, openStore } from "./evidence.ts";
 import type { Forecast } from "./forecast.ts";
 import type { FeederHistory } from "./history.ts";
 import { findOriginal, keepOriginals, loadForecasts, loadHistory, type Original } from "./load.ts";
+import { parsePlaces, type Place } from "./places.ts";
 import { AVERAGE_TEXT, DAY_TEXT, checkAverage, checkDays } from "./rules.ts";
 
-export type AppData = { feeders: FeederHistory[]; forecasts: Forecast[]; picture(sha256: string): Promise<Original | null> };
+export type AppData = { feeders: FeederHistory[]; forecasts: Forecast[]; places: Map<string, Place>; picture(sha256: string): Promise<Original | null> };
 class Problem extends Error { constructor(readonly status: number, message: string) { super(message); } }
 
 const lastDate = (f: FeederHistory) => f.days[f.days.length - 1].date;
 
-function summary(f: FeederHistory) {
+function summary(f: FeederHistory, place: Place | null) {
   const hours = f.days.map((d) => d.value);
-  return { name: f.name, subco: f.subco, bandA: f.bandA, hours: hours.slice(-4), currentRun: checkDays(hours).currentRun, average: f.average?.value ?? null };
+  return { name: f.name, subco: f.subco, bandA: f.bandA, hours: hours.slice(-4), currentRun: checkDays(hours).currentRun, average: f.average?.value ?? null, place };
 }
 
-function detail(f: FeederHistory, forecasts: Forecast[]) {
+function detail(f: FeederHistory, forecasts: Forecast[], place: Place | null) {
   const run = checkDays(f.days.map((d) => d.value)), next = forecasts.filter((x) => x.feeder === f.name && x.target > lastDate(f)).sort((a, b) => a.target.localeCompare(b.target)).pop();
   return {
-    ...f, run, runMayBeLonger: run.currentRun > 0 && run.currentRun === f.days.length,
+    ...f, place, run, runMayBeLonger: run.currentRun > 0 && run.currentRun === f.days.length,
     ownRegulator: f.subco === "MAINPOWER",
     dayRule: f.bandA ? DAY_TEXT[run.status] : null,
     averageRule: f.bandA && f.average ? AVERAGE_TEXT[checkAverage(f.average.value, f.average.throughDay.slice(0, 7))] : null,
@@ -39,12 +40,12 @@ export function createApp(load: () => Promise<AppData>, webDir?: string): http.R
     try { parts = address.split("?")[0].split("/").slice(1).map(decodeURIComponent); } catch { throw new Problem(400, "That address cannot be read"); }
     const json = (value: unknown) => ({ type: "application/json; charset=utf-8", body: JSON.stringify(value) });
     if (parts[0] === "api") {
-      const { feeders, forecasts, picture } = await load();
-      if (parts[1] === "feeders" && parts.length === 2) return json({ throughDay: feeders.map(lastDate).sort().pop() ?? null, feeders: feeders.map(summary) });
+      const { feeders, forecasts, picture, places } = await load();
+      if (parts[1] === "feeders" && parts.length === 2) return json({ throughDay: feeders.map(lastDate).sort().pop() ?? null, feeders: feeders.map((f) => summary(f, places.get(f.name) ?? null)) });
       if (parts[1] === "feeders" && parts.length === 3) {
         const found = feeders.find((f) => f.name.toUpperCase() === parts[2].trim().toUpperCase());
         if (!found) throw new Problem(404, "No feeder has that name");
-        return json(detail(found, forecasts));
+        return json(detail(found, forecasts, places.get(found.name) ?? null));
       }
       if (parts[1] === "pictures" && parts.length === 3) {
         const known = feeders.some((f) => f.days.some((d) => d.seen.some((s) => s.sha256 === parts[2]))), found = known ? await picture(parts[2]) : null;
@@ -80,7 +81,7 @@ export function siteData(root: string, env: Record<string, string | undefined>):
   let kept: { time: number; data: Promise<AppData> } | undefined;
   return () => {
     if (!kept || Date.now() - kept.time > 60_000) {
-      const data = Promise.all([loadHistory(at("data")), loadForecasts(at("data/forecasts.json"))]).then(([feeders, forecasts]): AppData => ({ feeders, forecasts, picture }));
+      const data = Promise.all([loadHistory(at("data")), loadForecasts(at("data/forecasts.json")), fs.readFile(at("data/areas.csv"), "utf8")]).then(([feeders, forecasts, areas]): AppData => ({ feeders, forecasts, places: parsePlaces(areas), picture }));
       kept = { time: Date.now(), data };
       data.catch(() => { kept = undefined; });
     }

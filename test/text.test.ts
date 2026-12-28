@@ -3,7 +3,7 @@ import { checkDays } from "../src/rules.ts";
 import { alwaysShort, firstToShow, ruleText, search, verdict, type Summary } from "../web/src/text.ts";
 
 const say = (hours: (number | null)[], runMayBeLonger = false) => verdict({ days: hours.map((value, i) => ({ date: `2026-12-${10 + i}`, value, seen: [] })), run: checkDays(hours), runMayBeLonger });
-const f = (name: string, hours: number[], average: number, extra: Partial<Summary> = {}): Summary => ({ name, subco: "FIRSTPOWER", bandA: true, hours, currentRun: 0, average, ...extra });
+const f = (name: string, hours: number[], average: number, extra: Partial<Summary> = {}): Summary => ({ name, subco: "FIRSTPOWER", bandA: true, hours, currentRun: 0, average, place: null, ...extra });
 
 describe("the sentence a customer reads first", () => {
   it.each([
@@ -23,8 +23,22 @@ it("finds a feeder from any of its words, in any case", () => {
   expect(search(all, "awka 33").map((x) => x.name)).toEqual(["AWKA TR1, 15MVA 33KV/11KV"]);
   expect([search(all, "  "), search(all, "lagos")]).toEqual([[], []]);
 });
+describe("finding a feeder by area", () => {
+  const at = (name: string, district: string, town: string, areas: string) => f(name, [9], 9, { place: { district, town, areas } });
+  const all = [at("INDUSTRIAL AWKA 11KV", "Awka", "Awka", "Nkwelle, Amachalla, Umuzocha"), at("ENUGU AGIDI 11KV", "Awka", "Enugu Agidi", "Ngozika Estate, Enugu Agidi"), at("GOLF 11KV", "Ogui", "Enugu", "Golf Estate, G.R.A"), at("AWADA 11KV", "Obosi", "Obosi", "Awada, Oraifite Street"), at("IUNT 11KV", "Ogbaru", "Okpoko", "Owerri Road, Okpoko, Awada")];
+  const names = (typed: string) => search(all, typed).map((x) => x.name);
+  it("finds it from its area, town or district", () => {
+    expect([names("nkwelle"), names("okpoko"), names("ogbaru")]).toEqual([["INDUSTRIAL AWKA 11KV"], ["IUNT 11KV"], ["IUNT 11KV"]]);
+  });
+  it("matches GRA with G.R.A, and words from different parts together", () => {
+    expect([names("gra"), names("G.R.A enugu"), names("ngozika awka")]).toEqual([["GOLF 11KV"], ["GOLF 11KV"], ["ENUGU AGIDI 11KV"]]);
+  });
+  it("puts feeders with the word in their own name first", () => {
+    expect(search([...all].reverse(), "awada").map((x) => x.name)).toEqual(["AWADA 11KV", "IUNT 11KV"]);
+  });
+});
 describe("counting the feeders that were short every day", () => {
-  const of = (name: string, hours: (number | null)[], bandA = true): Summary => ({ name, subco: "FIRSTPOWER", bandA, hours, currentRun: 0, average: null });
+  const of = (name: string, hours: (number | null)[], bandA = true): Summary => ({ name, subco: "FIRSTPOWER", bandA, hours, currentRun: 0, average: null, place: null });
   it("gives a plain count when every figure is known", () => {
     const r = alwaysShort([of("A", [9, 9]), of("B", [9, 20]), of("C", [9, 9], false)]);
     expect([r.feeders.map((x) => x.name), r.text]).toEqual([["A"], "1 Band A feeder was under 20 hours on all of the last 2 days"]);

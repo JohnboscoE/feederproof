@@ -22,7 +22,7 @@ After two short days in a row, the regulator's order says EEDC must publish an e
 
 ## What Feederproof does
 
-A customer searches for their feeder and sees each day's hours, the run of short days and what the order says about it. They can open EEDC's original picture, check that it hasn't been changed, and copy a ready-made letter to send.
+A customer types their area, such as Nkwelle, and sees each day's hours, the run of short days and what the order says about it. They can open EEDC's original picture, check that it hasn't been changed, and copy a ready-made letter to send.
 
 It repeats only what EEDC published. It never guesses a missing day, and never claims that money is owed.
 

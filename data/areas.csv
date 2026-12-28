@@ -1,0 +1,136 @@
+sn,name,district,town,areas
+1,"ABAKALIKI TR3, 15MVA 33KV/11KV",Abakaliki,Abakaliki,Azuiyiokwu
+2,"ABAKALIKI TR4, 15MVA 33KV/11KV",Abakaliki,Azuiyiokwu,"Udemezue, Abakaliki Town"
+3,INDUSTRIAL ABAKALIKI 11KV,Abakaliki,Abakaliki,"Nkaliki Road, Abakaliki L.G.A"
+4,ONUEBONYI 11KV,Abakaliki,Abakaliki,"Ogoja Road, Obama Village"
+5,TOWNSHIP ABAKALIKI 11KV,Abakaliki,Abakaliki,"Mile 50, Ogoja Road"
+6,UDEMEZUE 11KV,Abakaliki,Abakaliki,"Udemezue Street, Hilltop Road"
+7,NEW GOVERNMENT HOUSE 11KV,Afikpo,Abakaliki,"New Government House, Ochudo"
+8,AFIKPO 33KV,Afikpo,Abakaliki,"Azuiyiokwu, New Govt House"
+9,"AZUIYIOKWU 2, 11KV",Afikpo,Abakaliki,"Convent Road, Afikpo Road"
+10,AZUIYIOKWU 11KV,Afikpo,Abakaliki,"Convent Road, Afikpo Road"
+11,UNIZIK 11KV,Awka,Awka,"Unizik, Roban, CBN, Govt House"
+12,SECRETARIAT 11KV,Awka,Awka,"Anambra Secretariat, ABS"
+13,AGU AWKA 33KV,Awka,Awka,"Ifite, Unizik, Awka Industrial"
+14,ENUGU-UKWU 33KV,Awka,Enugu-Ukwu,"Geogold Hotel, Juhel Industries"
+15,IFITE 11KV,Awka,Awka,"Ifite Awka, Aroma"
+16,ENUGU AGIDI 11KV,Awka,Enugu Agidi,"Ngozika Estate, Enugu Agidi"
+17,INDUSTRIAL AWKA 11KV,Awka,Awka,"Nkwelle, Amachalla, Umuzocha"
+18,AWKA MILLENNIUM CITY 33KV,Awka,Awka,"Behind Finotel Hotel Agu Awka, Anambra State"
+19,AWKA MAIN 11KV,Awka,Awka,"Umukwa, Umudioka, Amawbia"
+20,"NIBO TR2 15MVA, 33/11KV",Awka,Nibo,"Enugu-Agidi, Nibo"
+21,UDOKA 11KV,Awka,Awka,"Udoka, Amikwo, Umukabia"
+22,"NIBO TR4 15MVA, 33/11KV",Awka,Nibo,"Udoka, Awka Main"
+23,MGBEMENA 11KV,Obosi,Obosi,Mgbemena Area
+24,JUDDY BOLEMA 33KV,Obosi,Obosi,Juddy Bolema Industries
+25,UGWUAGBA 11KV,Obosi,Ogidi,Ugwuagba
+26,EZEIWEKA 11KV,Obosi,Ogidi,Ezeiweka
+27,"AWADA 2, 33KV",Obosi,Ogidi,"Ogidi, Nkpor"
+28,AWADA 11KV,Obosi,Obosi,"Awada, Oraifite Street"
+29,NICCUS 33KV,Obosi,Obosi,Umuoji
+30,NWAZIKI 11KV,Obosi,Ogidi,Nwaziki Area
+31,INTERFACT 11KV,Ogbaru,Ogbaru,Interfact Factory
+32,GCM 11KV,Ogbaru,Ogbaru,Old General Cotton Mill
+33,BRIDGE HEAD 11KV,Ogbaru,Onitsha,"Orange Drugs, Ogbo Abada"
+34,DOZZY 11KV,Ogbaru,Ogbaru,"Dozzy Gas, Obodo Ukwu Street"
+35,IUNT 11KV,Ogbaru,Okpoko,"Owerri Road, Okpoko, Awada"
+36,ATANI 33KV,Ogbaru,Atani,"Atani Road, Creek Road, Fegge"
+37,"GCM 15MVA, 33/11KV",Ogbaru,Ogbaru,"Bridge Head, Dozzy, Interfact"
+38,GOLDEN OIL 33KV,Ogbaru,Ogbaru,"Golden Oil Factory, Bridge Head"
+39,E-AMOBI 33KV,Ogbaru,Ogbaru,E-Amobi Factory
+40,HARBOUR INDUSTRIAL 33KV,Ogbaru,Harbour,Bridge Head Industrial Area
+41,WHARF 11KV,Ogbaru,Uga,"Uga Tools Market, River Port"
+42,ATANI WATER WORKS 11KV,Ogbaru,Atani,"Electronics Market, Ogbo Efere"
+43,PREMIER 11KV,Ogbaru,Uga,"Premier Breweries, Uga Road"
+44,IYIOWA 11KV,Ogbaru,Iyiowa,Iyiowa Odekpe
+45,PPI 11KV,Ogidi,Obosi,PPI Company
+46,AIRPORT OGIDI 33KV,Ogidi,Ogidi,"Chinua Achebe Airport, Umueri"
+47,ARMY BARRACKS 33KV,Ogidi,Ogidi,Army Barracks
+48,CANTONMENT 33KV,Ogidi,Ogidi,"Barracks, Orifite Street"
+49,OGIDI 33KV,Ogidi,Ogidi,Ogidi Town
+50,ALBEN 11KV,Ogidi,Ogidi,"Alben Pharmaceuticals, Ogidi"
+51,NEDU GLOBAL 11KV,Ogidi,Ogidi,"Nedu Global, Ogidi"
+52,ARMY BARRACKS OGIDI 11KV,Ogidi,Ogidi,"Barracks, Oraifite Street"
+53,"MINAJ 2, 11KV",Ogidi,Ogidi,"Nkpor, Odume"
+54,WOLIWO 11KV,Onitsha,Onitsha,"Woliwo, Odakpu Onitsha"
+55,IWEKA 11KV,Onitsha,Onitsha,"Iweka Road, Ochanja Market"
+56,"3-3, 33KV",Onitsha,Onitsha,"3-3, Trans-Nkisi"
+57,HOUSING 11KV,Onitsha,Onitsha,Federal Housing Estate 3-3
+58,"KINGSWAY LINE 2, 33KV",Abakpa,Enugu,Psychiatric Hospital
+59,THINKERS CORNER 33KV,Abakpa,Enugu,"Abakpa, GRA, Emene"
+60,TRANS EKULU 33KV,Abakpa,Enugu,Trans Ekulu
+61,UGWOGO 33KV,Abakpa,Nike,"Ugwuogo, Okpeke Nike"
+62,"EMENE INDUSTRIAL 2, 33KV",Abakpa,Emene,"Emenite, Alo Aluminium"
+63,NEW NNPC 33KV,Abakpa,Emene,"Innoson, Leomax, NNPC Depot"
+64,"EMENE INDUSTRIAL 1, 33KV",Abakpa,Emene,Emene
+65,"EMENE 3, 11KV",Abakpa,Emene,"Sunrise Estate, PRODA"
+66,"EMENE 2, 11KV",Abakpa,Emene,Nike Lake Resort
+67,NIKE LAKE 11KV,Abakpa,Nike,Nike Lake Resort
+68,"ABAKPA 1, 11KV",Abakpa,Enugu,"Umuaga Street, Liberty, Chidume"
+69,"EMENE 1, 11KV",Abakpa,Abakpa,"GO-University, Locana Avenue"
+70,"ABAKPA 2, 11KV",Abakpa,Enugu,"82 Div, Umudika, Nkanu Street"
+71,"ABAKPA 3, 11KV",Abakpa,Abakpa,"Amowelle, Amokpo, Ezeama"
+72,GARIKI EAST 11KV,Awkunanaw,Enugu,"Amowelle, Amokpo, Ezeama"
+73,AMECHI 33KV,Awkunanaw,Amechi,"Agbani, Awgu L.G.A"
+74,ACHARA LAYOUT 11KV,Awkunanaw,Enugu,"Achara Layout, Timber, Kenyetta"
+75,UGWUAJI GARIKKI 33KV,Awkunanaw,Ugwuaji,"Ugwuaji, Gariki, Army Barracks"
+76,UNEC 11KV,Awkunanaw,Enugu,"Independence Layout, Maryland"
+77,SATELLITE 11KV,Awkunanaw,Enugu,"Topland, Akwuke, Ndiagu Atakwu"
+78,ARMY AWKUNANAW 11KV,Awkunanaw,Enugu,"Army Barracks, Meniru, One Day"
+79,ITUKU OZALLA 33KV,Awkunanaw,Ituku,"Centenary Area, Ozalla, UNTH"
+80,TCN AUXILIARY 33KV,Awkunanaw,Ugwuaji,Ugwuaji TCN Auxiliary
+81,NOWAS 11KV,Ninth Mile,Enugu,"Housing Estate, Timber Shed"
+82,DHAMIJA 11KV,Ninth Mile,Enugu,"New GRA, Gburugburu Estate"
+83,"PHASE 6, 11KV",Ninth Mile,Enugu,"Phase 6, Emeka Abalu, Ogbaga"
+84,9TH MILE INDUSTRIAL 11KV,Ninth Mile,Ninth Mile,"Nsukka Road, Ama Breweries"
+85,COCA COLA 33KV,Ninth Mile,Ninth Mile,Coca Cola Industries
+86,UNN 33KV,Nsukka,Nsukka,"Wilson, UNN Campus"
+87,BASS 11KV,Nsukka,Orba,"Bass Plc, Orba Road, Timber"
+88,CAMPUS 11KV,Nsukka,Nsukka,Wilson Company
+89,WILSON 11KV,Nsukka,Nsukka,"Wilson, Nnewi Street, Industrial"
+90,UNN 11KV,Nsukka,Nsukka,UNN
+91,ABAKALIKI ROAD 11KV,Ogui,Enugu,"Zoo Estate, Abakaliki Road"
+92,POWER HOUSE 11KV,Ogui,Enugu,"Kingsway Road, Okpara Avenue"
+93,GOLF 11KV,Ogui,Enugu,"Golf Estate, G.R.A"
+94,ONITSHA ROAD 11KV,Ogui,Enugu,"G.R.A, CBN Quarters"
+95,INDEPENDENCE LAYOUT 33KV,Ogui,Enugu,Independence Layout
+96,"KINGSWAY LINE 1, 33KV",Ogui,Enugu,"Shoprite, Golden Royal"
+97,PRESIDENTIAL 11KV,Ogui,Enugu,Presidential Road
+98,NEW HAVEN 11KV,Ogui,Enugu,Independence / Premier Layout
+99,GOVERNMENT HOUSE 33KV,Ogui,Enugu,"Government House, Spar Mall"
+100,CHIME AVENUE 11KV,Ogui,Enugu,New Haven
+101,NEW HAVEN 33KV,Ogui,New Haven,Chime Avenue
+102,GRA ENUGU 11KV,Ogui,Enugu,"Orthopaedic, Area Command"
+103,OJI WATER WORKS 33KV,Ogui,Oji River,Oji River Waterworks Company
+104,MARYLAND 11KV,Ogui,Enugu,Maryland
+105,ARTISAN 11KV,Ogui,Enugu,"Artisan, Bissala Road, Parts of Independence Layout"
+106,SUMAS UNIVERSITY 33KV,Ogui,Nsukka,State University of Medical & Applied Sciences (Igboano)
+107,AFARA 33KV,Umuahia,Umuahia,"Govt. House, Madonna Hospital"
+108,GOLDEN GUINEA 11KV,Umuahia,Umuahia,Golden Guinea Industry
+109,UBAKALA 33KV,Umuahia,Umuahia,"Amanwaoku, Divinity College"
+110,AZIKIWE ROAD 11KV,Umuahia,Umuahia,"Adelabu Street, Azikiwe Road"
+111,CBN LEG UMUAHIA 33KV,Umuahia,Umuahia,"FMC, ECA Radio, CBN Complex"
+112,RESEARCH 11KV,Umuahia,Umuahia,Research Institute
+113,OBOWO 33KV,Umuahia,Umuahia,"Umungwa, Umuagu, Umuoke"
+114,NKWOEGWU 33KV,Umuahia,Umuahia,"Umuda, Ekeoba, Umukabia"
+115,GRA UMUAHIA 11KV,Umuahia,Umuahia,"Diamond Bank, Zenith Bank, Eko Bank"
+116,TOWNSHIP UMUAHIA 11KV,Umuahia,Umuahia,"Shoprite, Umuahia North LGA"
+117,NTIGHA 33KV,Umuahia,Ntigha,"Okpuala Ngwa, Agbalagwu, Eziala"
+118,OGUTA 33KV,Akwakuma,Oguta,"Aladimma, MCC, Ogbu-Uratta"
+119,ALEX/ORJI 33KV,Mbaise,Mbaise,"Ikeduru Hospital, Alex Aluminium"
+120,MBAISE 33KV,Mbaise,Mbaise,"Federal Housing Egbeada, Amakohia"
+121,NEW FUTO 33KV,Iheagwa,New Owerri,"Concord, Obinze Area"
+122,CONCORD 11KV,Iheagwa,Iheagwa,"Area B, Area C, Area G, Area H"
+123,OBINZE 11KV,Iheagwa,Obinze,"Army Barracks, Uni. of Agric"
+124,AIRPORT 33KV,Iheagwa,Owerri,"Ulakwo, Imerienwe, Umuneke"
+125,PORTHARCOURT NEW OWERRI 11KV,New Owerri,New Owerri,"PH. Road, Area A, Pocket Layout"
+126,IRETE INDUSTRIAL 11KV,New Owerri,Irete,Industrial Layout Irete
+127,NEW OWERRI 33KV,New Owerri,New Owerri,"World Bank, Irete, P/H Road"
+128,CBN LEG NEW OWERRI 33KV,New Owerri,New Owerri,"World Bank, P/H Road"
+129,EGBEADA 11KV,New Owerri,New Owerri,"Federal Housing Egbeada, Amakohia"
+130,"OWERRI 3, 33KV",Owerri,Owerri,"MTN, Lilas Estate"
+131,GRA OWERRI 11KV,Owerri,Owerri,"Whethral, Bank Road, Orlu Road"
+132,TOWNSHIP OWERRI 11KV,Owerri,Owerri,"Egbu Road, Mbaise Road, Douglas"
+133,IKENEGBU 11KV,Owerri,Owerri,"Egbu Road, Ikenegbu, Relief Market"
+134,FUT 11KV,Owerri,Owerri,"Federal Housing, MCC, Urata"
+135,CAO & NICE 11KV,Ogidi,Okpoko,"Owerri Road, Okpoko, Awada"
