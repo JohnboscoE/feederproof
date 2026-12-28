@@ -110,7 +110,7 @@ function Feeder({ f }: { f: Detail }) {
         </section>
       )}
 
-      {f.forecast && <section><h3>Forecast for {day(f.forecast.target)}</h3><p><b>{Math.round(f.forecast.chance * 100)}% chance</b> of fewer than 20 hours. Made on {day(f.forecast.askedAt)} by Numinous, a network of competing forecasters on Bittensor.</p></section>}
+      {f.forecast && <section><h3>Forecast for {day(f.forecast.target)}</h3><p><b>{Math.round(f.forecast.chance * 100)}% chance</b> of fewer than 20 hours. Made on {day(f.forecast.askedAt)} by Numinous-1, a forecasting model from Bittensor's subnet 6.</p></section>}
 
       {proof && <Proof sha256={proof.sha256} />}
       {f.complaint && <Letter text={f.complaint} />}

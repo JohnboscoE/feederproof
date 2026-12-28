@@ -61,7 +61,7 @@ npm run feeder -- data/2026-12-21.ocr.json "UNN 11KV"
 
 To open the web app, run `npm run build`, then `npm start`, and go to http://127.0.0.1:4173.
 
-`npm run forecast` lists the questions it would ask Numinous. It asks them only with `--ask` and a number. `npm run store` copies the pictures to Hippius. Both need keys, shown in `.env.example`.
+`npm run forecast` shows what it would ask Numinous about tomorrow. `npm run lookback -- <table.json>` tests the forecast on a day already published, by hiding that day. Both ask only with `--ask` and a number, and stop at 10 US cents. `npm run store` copies the pictures to Hippius. These need keys, shown in `.env.example`.
 
 `npm run collect` saves the picture now on EEDC's page into `pictures/`, with the time and its SHA-256 fingerprint, unless it is already there. If the Hippius keys are set, it also copies there any picture that is missing. EEDC's site has refused connections from outside Nigeria, so run it from there.
 

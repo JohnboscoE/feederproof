@@ -1,26 +1,36 @@
 import { describe, expect, it } from "vitest";
-import { askNuminous, onStreak, question, sameAsLastDay, scoreForecasts, targetDay, type Forecast } from "../src/forecast.ts";
+import { askNuminous, lookBack, onStreak, question, sameAsLastDay, scoreForecasts, targetDay, type Forecast } from "../src/forecast.ts";
 import type { FeederHistory } from "../src/history.ts";
 
 const feeder = (hours: (number | null)[], bandA = true, name = "TEST 11KV"): FeederHistory => ({
   sn: 1, name, subco: "FIRSTPOWER", bandA, average: null,
   days: hours.map((value, i) => ({ date: `2026-12-${String(18 + i).padStart(2, "0")}`, value, seen: [] })),
 });
-const reply = (status: number, body: unknown = {}) => new Response(JSON.stringify(body), { status });
-/** Answers each call in turn, then repeats the last answer. Time only moves when the code waits. */
-const service = (...answers: Response[]) => {
-  const calls: { url: string; init?: RequestInit }[] = []; let clock = 0;
-  return { calls, cfg: { baseUrl: "https://numinous.test", key: "do-not-print-me", now: () => clock, sleep: async (ms: number) => { clock += ms; },
-    fetch: (async (url: string, init?: RequestInit) => { calls.push({ url, init }); return answers[Math.min(calls.length, answers.length) - 1].clone(); }) as typeof fetch } };
+const answer = (content: unknown, extra: object = {}) => new Response(JSON.stringify({ choices: [{ finish_reason: "stop", message: { content: typeof content === "string" ? content : JSON.stringify(content) }, ...extra }], usage: { cost: 0.0002 } }));
+const status = (code: number) => new Response("do-not-print-me", { status: code });
+/** Gives each answer in turn, then repeats the last one. "drop" is a lost connection. */
+const service = (...answers: (Response | "drop")[]) => {
+  const calls: { url: string; init: RequestInit }[] = [];
+  return { calls, cfg: { baseUrl: "https://numinous.test/v1", key: "do-not-print-me", waitMs: 0, fetch: (async (url: string, init: RequestInit) => {
+    calls.push({ url, init }); const a = answers[Math.min(calls.length, answers.length) - 1];
+    if (a === "drop") throw new TypeError("fetch failed", { cause: { code: "ENOTFOUND" } });
+    return a.clone();
+  }) as typeof fetch } };
 };
-const q = question(feeder([14, 11, null, 9]), "2026-12-23");
+const known = feeder([14, 11, null, 1]), q = question({ ...known, average: { value: 20.57, throughDay: "2026-12-21", picture: "a.png" } }, "2026-12-23", "2026-12-22");
 
 describe("the question", () => {
-  it("states what is asked, how it is settled and what EEDC published", () => {
+  it("has the shape Numinous-1 was trained on, with only what EEDC published as evidence", () => {
     expect(q).toEqual({
-      title: 'Will EEDC publish fewer than 20 hours of supply on 23 December 2026 for its feeder "TEST 11KV"?',
-      description: "Resolves YES if the Band A availability table on EEDC's website (https://enugudisco.com/index.php/feeder-compliance/band-a-feeder-availability) shows a figure below 20 hours for this feeder on 23 December 2026. Resolves NO if it shows 20 hours or more. EEDC (Enugu Electricity Distribution Company, Nigeria) publishes each feeder's hours as whole numbers from 0 to 24. Latest published hours: 18 December 14, 19 December 11, 20 December unknown, 21 December 9.",
-      cutoff: "2026-12-23T22:59:59Z", topics: ["energy", "Nigeria"],
+      system: "You are Numinous-1, a calibrated forecasting model by Numinous. You forecast from the evidence you are given. Today is 2026-12-22.",
+      prompt: `QUESTION: Will EEDC, a Nigerian electricity company, publish fewer than 20 hours of supply on 2026-12-23 for its feeder "TEST 11KV"?
+RESOLVES YES IF: EEDC's Band A availability table shows a figure below 20 for this feeder on 2026-12-23. Figures are whole hours of supply in the day, from 0 to 24.
+EVIDENCE:
+[1] 2026-12-18 - EEDC published 14 hours of supply for this feeder.
+[2] 2026-12-19 - EEDC published 11 hours of supply for this feeder.
+[3] 2026-12-20 - The figure for this day is not known.
+[4] 2026-12-21 - EEDC published 1 hour of supply for this feeder.
+[5] 2026-12-21 - EEDC's average for this feeder from the 1st of the month to this day is 20.57 hours a day.`,
     });
   });
   it("is asked only for Band A feeders on day 4 to 6 of a run", () => {
@@ -29,26 +39,51 @@ describe("the question", () => {
   });
 });
 
-describe("asking Numinous", () => {
-  it("sends the question once, waits for the job, and returns the chance", async () => {
-    const s = service(reply(202, { prediction_id: "abc", status: "PENDING" }), reply(200, { status: "RUNNING" }), reply(200, { status: "COMPLETED", result: { prediction: 0.72 } }));
-    expect(await askNuminous(q, s.cfg)).toBe(0.72);
-    expect(s.calls.map((c) => `${c.init?.method ?? "GET"} ${c.url}`)).toEqual(["POST https://numinous.test/api/v1/forecasters/prediction-jobs", ...Array(2).fill("GET https://numinous.test/api/v1/forecasters/prediction-jobs/abc")]);
-    expect(JSON.parse(String(s.calls[0].init!.body))).toEqual(q);
-    expect(new Headers(s.calls[0].init!.headers).get("X-API-Key")).toBe("do-not-print-me");
+describe("asking Numinous-1", () => {
+  it("sends the question once and returns the chance and the cost", async () => {
+    const s = service(answer({ probability: 0.72 }));
+    expect(await askNuminous(q, s.cfg)).toEqual({ chance: 0.72, cost: 0.0002 });
+    expect(s.calls.map((c) => `${c.init.method} ${c.url}`)).toEqual(["POST https://numinous.test/v1/chat/completions"]);
+    expect(new Headers(s.calls[0].init.headers).get("Authorization")).toBe("Bearer do-not-print-me");
+    expect(JSON.parse(String(s.calls[0].init.body))).toMatchObject({ model: "numinous/numinous-1", messages: [{ role: "system", content: q.system }, { role: "user", content: q.prompt }], response_format: { type: "json_schema" }, max_tokens: 1000 });
   });
-  it("gives up after five minutes", async () => {
-    await expect(askNuminous(q, service(reply(202, { prediction_id: "abc" }), reply(200, { status: "RUNNING" })).cfg)).rejects.toThrow("Numinous had not answered after 5 minutes");
+  it("tries again after a dropped connection or a busy answer", async () => {
+    const s = service("drop", status(503), answer({ probability: 0.1 }));
+    expect((await askNuminous(q, s.cfg)).chance).toBe(0.1);
+    expect(s.calls).toHaveLength(3);
   });
   it.each([
-    ["a refused key", [reply(401)], "Numinous refused the API key"],
-    ["a request for payment", [reply(402)], "Numinous asked for a payment. Nothing was paid"],
-    ["any other error", [reply(503)], "Numinous answered 503"],
-    ["a failed job", [reply(202, { prediction_id: "abc" }), reply(200, { status: "FAILED", error: "no agents" })], "Numinous could not make a forecast: no agents"],
-    ["a chance outside 0 to 1", [reply(202, { prediction_id: "abc" }), reply(200, { status: "COMPLETED", result: { prediction: 72 } })], "Numinous sent a forecast that is not between 0 and 1"],
-  ])("explains %s", async (_, answers, message) => {
-    const error = await askNuminous(q, service(...answers).cfg).catch((e: Error) => e) as Error;
+    ["a refused key", [status(401)], "Numinous refused the API key", 1],
+    ["a request for payment", [status(402)], "Numinous says the account has no credit. Nothing more was sent", 1],
+    ["a question it rejects", [status(400)], "Numinous answered 400", 1],
+    ["a service that stays busy", [status(503)], "Numinous answered 503", 4],
+    ["a connection that stays lost", ["drop"], "Could not reach Numinous (ENOTFOUND)", 4],
+    ["an answer that was cut short", [answer({ probability: 0.5 }, { finish_reason: "length" })], "Numinous's answer was cut short", 1],
+    ["a chance outside 0 to 1", [answer({ probability: 72 })], "Numinous sent a forecast that is not between 0 and 1", 1],
+    ["an answer that is not JSON", [answer("maybe")], "Numinous sent a forecast that is not between 0 and 1", 1],
+  ] as [string, (Response | "drop")[], string, number][])("explains %s, without the key", async (_, answers, message, times) => {
+    const s = service(...answers), error = await askNuminous(q, s.cfg).catch((e: Error) => e) as Error;
     expect(error.message).toBe(message);
+    expect(s.calls).toHaveLength(times);
+  });
+});
+
+describe("the look-back test", () => {
+  const full = (hours: (number | null)[], total: number | null): FeederHistory => ({ ...feeder(hours), average: total === null ? null : { value: Number((total / 21).toFixed(2)), throughDay: "2026-12-21", picture: "a.png" } });
+  it("hides the last day, and takes it out of the average too", () => {
+    const c = lookBack(full([14, 11, 14, 24], 432))!;
+    expect([c.target, c.short]).toEqual(["2026-12-21", false]);
+    expect(c.feeder.days.map((d) => d.value)).toEqual([14, 11, 14]);
+    // 432 hours in 21 days, less 63 in the last four, is 369 in 17 days.
+    expect(c.feeder.average).toEqual({ value: 21.71, throughDay: "2026-12-17", picture: "a.png" });
+    const sent = question(c.feeder, c.target, c.target);
+    expect(sent.prompt).not.toContain("24 hours");
+    expect(sent.prompt).not.toContain("20.57");
+  });
+  it("leaves the average out when a day is unknown, and skips a feeder whose last day is unknown or not Band A", () => {
+    expect(lookBack(full([14, null, 14, 24], 432))!.feeder.average).toBeNull();
+    expect(lookBack(full([14, 11, 14, null], 432))).toBeNull();
+    expect(lookBack({ ...full([14, 11, 14, 24], 432), bandA: false })).toBeNull();
   });
 });
 

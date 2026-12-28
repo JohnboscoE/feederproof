@@ -16,6 +16,7 @@
     "collect": "tsx src/collect.ts",
     "store": "tsx src/cli.ts store",
     "forecast": "tsx src/cli.ts forecast",
+    "lookback": "tsx src/cli.ts lookback",
     "build": "vite build web",
     "start": "tsx src/start.ts",
     "package": "npm run build && tsx deploy/package.ts"
