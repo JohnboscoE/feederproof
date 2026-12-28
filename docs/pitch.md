@@ -60,7 +60,7 @@ Running costs are small because one picture covers all of EEDC's Band A feeders.
 
 ## Next
 
-- **By 16 January 2027:** real runs on Chutes and Numinous, with every result published, good or bad.
+- **By 16 January 2027:** a real run on Chutes, and one on Numinous as soon as its model can be reached. Every result will be published, good or bad.
 - **By the end of March:** show it to five Band A customers and one organisation with several sites, and change it based on what they say.
 - **After that:** add Ikeja Electric, and offer the first paid report.
 
