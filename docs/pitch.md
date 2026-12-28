@@ -6,15 +6,17 @@ Live now: https://feederproof.vercel.app
 
 ## The problem
 
-In Nigeria, power reaches each area through a line called a feeder. Feeders are sorted into bands, and customers on Band A pay the highest price for at least 20 hours of power a day.
+The Industrial Awka feeder supplies part of a city in south-east Nigeria. It is on Band A, which means at least 20 hours of power a day. From 18 to 21 December 2026, its electricity company published these hours for it: **8, 7, 6 and 5**.
 
-EEDC, the electricity company for the South-East, has 1,676,095 active customers [1]. The national regulator orders it to publish its Band A supply hours on its website every day [2]. EEDC publishes them as one picture of a table, showing four days and a monthly average. Nobody can search it or add it up, and I have found no archive of older pictures.
+Band A customers pay over three times the price of the next band: ₦209.50 a unit against ₦66.47 on the regulator's April 2025 list [2]. A feeder is the power line that supplies an area, and everyone on it shares the same promise.
 
-The picture from 22 December 2026 shows why that matters:
+That company is EEDC, which has 1,676,095 active customers across the South-East [1]. The national regulator orders it to publish its Band A supply hours on its website every day [2]. EEDC publishes them as one picture of a table, showing four days and a monthly average. Nobody can search it or add it up, and I have found no archive of older pictures.
+
+Awka is not a rare case. In EEDC's picture from 22 December 2026:
 
 - **88 of 130** Band A feeders averaged under 20 hours a day.
 - **58** were under 20 hours on every one of the four days shown.
-- One feeder had a good average of 20.57 hours, which hid three days in a row of 14, 11 and 14 hours.
+- One feeder's good average of 20.57 hours hid three days in a row of 14, 11 and 14 hours.
 
 After two short days in a row, the regulator's order says EEDC must publish an explanation. After seven, the feeder must be downgraded [2]. Customers can't use those rules if they can't see the run.
 
@@ -28,11 +30,11 @@ It repeats only what EEDC published. It never guesses a missing day, and never c
 
 Evidence about a powerful company shouldn't depend on one other company. Each subnet does a job the product needs:
 
-| Subnet | Job | State on 27 December 2026 |
+| Subnet | Job | State on 28 December 2026 |
 |---|---|---|
 | Hippius (75) | Keeps each original picture after EEDC replaces it | Working on the live site |
 | Chutes (64) | Runs the vision model that reads the picture | Built, no real run yet |
-| Numinous (6) | Forecasts whether a short run will continue tomorrow | Built, no real run yet |
+| Numinous (6) | Forecasts whether a short run will continue tomorrow | Built, no real run yet. Its model could not be reached on 28 December |
 
 ## Why it is different
 
@@ -52,20 +54,20 @@ The history is the lasting advantage. Each saved picture adds days that can't be
 
 Checking a feeder stays free for customers.
 
-The plan is to charge organisations with many sites, such as banks, cold stores, phone-mast operators and estate managers. They would pay for alerts, full history and monthly reports across all their feeders. This is a plan: I haven't tested it with paying customers yet.
+The plan is to charge organisations with many sites, such as banks, cold stores, phone-mast operators and estate managers. When a feeder falls short they run generators, so they need to know which sites are affected and for how long. The first paid product would be one monthly report covering all their feeders. Alerts and full history would follow. This is a plan: I haven't tested it with paying customers yet.
 
 Running costs are small because one picture covers all of EEDC's Band A feeders. I estimate 1 to 2 US cents to read each picture on Chutes. A year of daily pictures, at about 1 MB each, fits in the free 2 GiB that Hippius gives.
 
 ## Next
 
 - **By 16 January 2027:** real runs on Chutes and Numinous, with every result published, good or bad.
-- **January to March:** talk to 20 Band A customers and 5 organisations, and measure which feeders people come back to check.
-- **After that:** add Ikeja Electric, and offer the first paid reports.
+- **By the end of March:** show it to five Band A customers and one organisation with several sites, and change it based on what they say.
+- **After that:** add Ikeja Electric, and offer the first paid report.
 
 ## Sources
 
 1. [NERC, second quarter 2026 report](https://nerc.gov.ng/wp-content/uploads/2026/09/2026_Q2_Report.pdf), Figure E. NERC is the Nigerian Electricity Regulatory Commission.
-2. [NERC's April 2025 order for EEDC](https://nerc.gov.ng/wp-content/uploads/2025/04/EEDC-MYTO-APR-2025.pdf), section 10. The state of Enugu now has its own regulator, so the national rules may not apply there.
+2. [NERC's April 2025 order for EEDC](https://nerc.gov.ng/wp-content/uploads/2025/04/EEDC-MYTO-APR-2025.pdf): Table 2 for prices and section 10 for the rules. The state of Enugu now has its own regulator, so the national rules may not apply there.
 3. [BandWatch AI's README](https://github.com/Candra0x6/bandwatch-ai), read on 27 December 2026.
 
 Feeder counts come from [EEDC's table updated on 22 December 2026](https://enugudisco.com/index.php/feeder-compliance/band-a-feeder-availability). How each figure was read is in [results.md](results.md).
