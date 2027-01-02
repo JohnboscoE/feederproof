@@ -25,7 +25,7 @@ describe("the package that goes online", () => {
     expect(files).toContain("data/2026-12-21.ocr.json");
     expect(files).toContain("pictures/eedc-2026-12-22.png");
     expect(files).toContain("data/areas.csv");
-    expect(files.filter((f) => !/^(index\.mjs|\.vc-config\.json|data\/(forecasts|\d{4}-\d\d-\d\d\..+)\.json|data\/areas\.csv|pictures\/eedc-.+\.(png|jpg))$/.test(f))).toEqual([]);
+    expect(files.filter((f) => !/^(index\.mjs|\.vc-config\.json|data\/(forecasts|\d{4}-\d\d-\d\d\..+)\.json|data\/areas\.csv|data\/checked\.json|pictures\/eedc-.+\.(png|jpg))$/.test(f))).toEqual([]);
   });
   it("answers from its own folder, without any key", async () => {
     const list = await (await fetch(`${base}/api/feeders`)).json() as { feeders: unknown[] };

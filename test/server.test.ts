@@ -4,7 +4,7 @@ import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { draftComplaint } from "../src/complaint.ts";
 import type { FeederHistory, HistoryDay } from "../src/history.ts";
-import { createApp, type AppData } from "../src/server.ts";
+import { createApp, lastCheck, type AppData } from "../src/server.ts";
 
 const good = Buffer.from("the original picture"), sha = createHash("sha256").update(good).digest("hex"), spoilt = "b".repeat(64), lost = "c".repeat(64);
 const seen = (value: number | null, sha256 = sha) => [{ picture: "eedc.png", sha256, value }];
@@ -60,6 +60,17 @@ describe("the server", () => {
     expect((await get(`/api/pictures/${"d".repeat(64)}`)).status).toBe(404);
     expect((await get("/api/pictures/..%2F..%2F.env")).status).toBe(404);
   });
+});
+
+describe("when EEDC's page was last checked", () => {
+  const named = (picture: string) => [feeder("A 11KV", [9], { days: [{ date: "2026-12-21", value: 9, seen: [{ picture, sha256: sha, value: 9 }] }] })];
+  it("is given only when the newest figures come from the update the page showed", () => {
+    const checked = { on: "2027-01-02", updated: "2026-12-22" };
+    expect(lastCheck(named("eedc-2026-12-22.png"), checked)).toEqual(checked);
+    expect(lastCheck(named("eedc-2026-12-19.png"), checked)).toBeNull();
+    expect([lastCheck(named("eedc-2026-12-22.png"), null), lastCheck([], checked), lastCheck(named("eedc-2026-12-22.png"), { on: "2027-01-02", updated: null })]).toEqual([null, null, null]);
+  });
+  it("is null in the list when nothing was noted", async () => { expect((await get("/api/feeders")).body.checked).toBeNull(); });
 });
 
 describe("the complaint", () => {

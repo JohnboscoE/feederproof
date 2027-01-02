@@ -11,6 +11,7 @@ h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; }
 .intro, section > p, .held { max-width: 38rem; }
 section > p + p { margin-top: 0.5rem; }
 .latest { font-weight: 650; margin-top: 0.75rem; }
+.late { max-width: 38rem; margin-top: 0.5rem; }
 a { color: inherit; text-underline-offset: 0.15em; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 

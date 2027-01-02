@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { checkDays } from "../src/rules.ts";
-import { alwaysShort, firstToShow, ruleText, search, verdict, type Summary } from "../web/src/text.ts";
+import { alwaysShort, firstToShow, notUpdated, ruleText, search, verdict, type Summary } from "../web/src/text.ts";
 
 const say = (hours: (number | null)[], runMayBeLonger = false) => verdict({ days: hours.map((value, i) => ({ date: `2026-12-${10 + i}`, value, seen: [] })), run: checkDays(hours), runMayBeLonger });
 const f = (name: string, hours: number[], average: number, extra: Partial<Summary> = {}): Summary => ({ name, subco: "FIRSTPOWER", bandA: true, hours, currentRun: 0, average, place: null, ...extra });
@@ -16,6 +16,10 @@ it.each([[1, "These figures show no such run."], [2, "the company must publish a
 });
 it("opens with a feeder whose good average hides short days", () => {
   expect(firstToShow([f("GOOD", [24, 24], 23), f("RED", [9, 9], 9), f("HIDDEN", [14, 11], 20.5), f("ENUGU", [14, 11], 20.5, { subco: "MAINPOWER" })])).toBe("HIDDEN");
+});
+it("says how old EEDC's table was when its page was last checked, and nothing while it is fresh", () => {
+  expect(notUpdated({ on: "2027-01-02", updated: "2026-12-22" })).toBe("EEDC's page said this table was last updated on 22 December 2026. When we checked on 2 January 2027, 11 days later, there was no newer one.");
+  expect([notUpdated({ on: "2026-12-23", updated: "2026-12-22" }), notUpdated(null), notUpdated(undefined)]).toEqual([null, null, null]);
 });
 it("has nothing to open with when no figures are saved", () => { expect(firstToShow([])).toBeNull(); });
 it("finds a feeder from any of its words, in any case", () => {

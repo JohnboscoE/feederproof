@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Building } from "./Building.tsx";
-import { alwaysShort, day, firstToShow, ruleText, search, serves, verdict, type Detail, type Summary } from "./text.ts";
+import { alwaysShort, day, firstToShow, notUpdated, ruleText, search, serves, verdict, type Detail, type Summary } from "./text.ts";
 
 const PAGE = "https://enugudisco.com/index.php/feeder-compliance/band-a-feeder-availability";
 const ORDER = "https://nerc.gov.ng/wp-content/uploads/2025/04/EEDC-MYTO-APR-2025.pdf";
@@ -12,7 +12,7 @@ async function ask<T>(path: string): Promise<T> {
 const inAddress = () => new URLSearchParams(location.search).get("feeder");
 
 export function App() {
-  const [list, setList] = useState<{ throughDay: string | null; feeders: Summary[] }>(), [name, setName] = useState(inAddress), [feeder, setFeeder] = useState<Detail>();
+  const [list, setList] = useState<{ throughDay: string | null; checked: { on: string; updated: string | null } | null; feeders: Summary[] }>(), [name, setName] = useState(inAddress), [feeder, setFeeder] = useState<Detail>();
   const [typed, setTyped] = useState(""), [problem, setProblem] = useState(""), [attempt, setAttempt] = useState(0);
   /** True once the visitor has picked a feeder, so the answer is brought into view. */
   const picked = useRef(false);
@@ -37,6 +37,7 @@ export function App() {
         <p className="intro">EEDC is the electricity company for Nigeria's South-East. Its Band A customers pay a higher price for at least 20 hours of power a day, but EEDC publishes the real hours only as a picture. We read that picture for you.</p>
         {list && !list.feeders.length && <p className="latest">No figures are saved yet. Come back after EEDC's next picture is read.</p>}
         {list?.throughDay && <p className="latest">Latest figures from EEDC: {day(list.throughDay, { day: "numeric", month: "long", year: "numeric" })}</p>}
+        {notUpdated(list?.checked) && <p className="late">{notUpdated(list?.checked)} NERC's order says these hours must be published every day.</p>}
         <Words />
         <form role="search" onSubmit={(e) => { e.preventDefault(); if (found[0]) choose(found[0].name); }}>
           <label htmlFor="find">Find your area or feeder</label>

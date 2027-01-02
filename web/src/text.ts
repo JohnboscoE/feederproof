@@ -10,6 +10,12 @@ export type Detail = {
 };
 
 export const day = (iso: string, options: Intl.DateTimeFormatOptions = { day: "numeric", month: "long" }) => new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-GB", { ...options, timeZone: "UTC" });
+/** How old EEDC's table was when its page was last checked. Null while it is at most two days old. */
+export function notUpdated(checked: { on: string; updated: string | null } | null | undefined): string | null {
+  if (!checked?.updated) return null;
+  const late = (Date.parse(checked.on) - Date.parse(checked.updated)) / 86_400_000, full: Intl.DateTimeFormatOptions = { day: "numeric", month: "long", year: "numeric" };
+  return late > 2 ? `EEDC's page said this table was last updated on ${day(checked.updated, full)}. When we checked on ${day(checked.on, full)}, ${late} days later, there was no newer one.` : null;
+}
 const count = (n: number) => `${n} ${n === 1 ? "day" : "days"}`;
 
 /** The one sentence a customer came for. It never says more than the published figures do. */

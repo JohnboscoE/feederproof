@@ -41,8 +41,9 @@ Every scored run is listed in [docs/results.md](docs/results.md).
 | Vision model step | On EEDC's original 22 December file, `gemma-4-31b-it` on Google AI Studio read 675 of 675 figures right. After the check against OCR, 674 were accepted, 1 was held and 0 were wrong. This was a free test, not on a Bittensor subnet |
 | Chutes (subnet 64) as the reader | Not yet run |
 | Joining several pictures | Built. It holds any day the pictures disagree on, and checks new days against the rise in the month's total. Tested with made-up tables, because only one day's picture has been saved so far |
-| Forecast (Numinous, subnet 6) | Built, and tested only against a pretend server. No real forecast has been made yet |
+| Forecast (Numinous, subnet 6) | Built, and tested only against a pretend server. No real forecast has been made yet. On 2 January 2027 Numinous's server answered 404 at the address in its own docs |
 | Evidence store (Hippius, subnet 75) | Works. EEDC's original 22 December picture was stored on 26 December and read back unchanged. The live site gets the picture from there with a read-only key, and uses its own packed copy if Hippius cannot be reached |
+| Notice when EEDC's table is old | Built. It says when EEDC last updated the table and when we last checked, once the gap is more than two days |
 | Web app | Live at https://feederproof.vercel.app: search by area or feeder, hours, rule, picture check and complaint letter |
 
 ## Run it

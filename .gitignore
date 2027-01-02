@@ -2,6 +2,7 @@ node_modules/
 .env
 data/cache/
 data/strips/
+data/checked.json
 *.log
 
 # Working notes and agent instructions stay on the laptop

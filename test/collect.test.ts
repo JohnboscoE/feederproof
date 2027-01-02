@@ -80,6 +80,14 @@ describe("the daily run", () => {
     await collect(d, site(page(), image), now);
     await expect(daily(d, async () => { throw new Error("EEDC's site answered 503"); }, now, h.store)).rejects.toThrow("EEDC's site answered 503; copied 1 to Hippius");
   });
+  it("notes when EEDC's page was checked and the update it showed, and leaves the note alone when the site is down", async () => {
+    const d = dir(), note = path.join(dir(), "checked.json"), get = site(page(), await picture(10));
+    await daily(d, get, now, null, note);
+    await daily(d, get, new Date("2027-01-02T23:30:00Z"), null, note);
+    expect(JSON.parse(fs.readFileSync(note, "utf8"))).toEqual({ on: "2027-01-03", updated: "2026-12-22" });
+    await expect(daily(d, async () => { throw new Error("EEDC's site answered 503"); }, new Date("2027-01-05T08:00:00Z"), null, note)).rejects.toThrow("503");
+    expect(JSON.parse(fs.readFileSync(note, "utf8")).on).toBe("2027-01-03");
+  });
   it("only saves when Hippius is not set up", async () => {
     expect(await daily(dir(), site(page(), await picture(10)), now, null)).toBe("saved eedc-2026-12-22.png");
   });

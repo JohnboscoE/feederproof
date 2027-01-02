@@ -20,12 +20,13 @@ export function findPicture(html: string): { url: string; updated: string | null
 
 const sha = (b: Buffer) => createHash("sha256").update(b).digest("hex");
 
-/** Saves the current picture unless the same file is already in the folder. */
-export async function collect(dir: string, get: Get, now: Date): Promise<string> {
+/** Saves the current picture unless the same file is already in the folder. Once the page and picture have been read, it notes in noteFile the day in Lagos and the update the page showed. */
+export async function collect(dir: string, get: Get, now: Date, noteFile?: string): Promise<string> {
   const { url, updated } = findPicture((await get(PAGE)).toString("utf8"));
   const image = await get(url), hash = sha(image);
   const format = await sharp(image).metadata().then((m) => m.format, () => null);
   if (format !== "png" && format !== "jpeg") throw new Error("EEDC sent something that is not a picture, so nothing was saved");
+  if (noteFile) await fs.writeFile(noteFile, JSON.stringify({ on: new Date(now.getTime() + 3_600_000).toISOString().slice(0, 10), updated }) + "\n");
   const have = (await fs.readdir(dir)).filter((f) => /\.(png|jpe?g)$/i.test(f));
   for (const f of have) if (sha(await fs.readFile(path.join(dir, f))) === hash) return `nothing new, already have ${f}`;
   const ext = format === "png" ? "png" : "jpg", base = `eedc-${updated ?? `seen-${now.toISOString().slice(0, 10)}`}`;
@@ -38,8 +39,8 @@ export async function collect(dir: string, get: Get, now: Date): Promise<string>
 }
 
 /** One daily run: save EEDC's picture, then copy to Hippius whatever is not there yet. A fault in one half does not stop the other. */
-export async function daily(dir: string, get: Get, now: Date, store: Store | null): Promise<string> {
-  const saved = await collect(dir, get, now).catch((e: Error) => e), said = saved instanceof Error ? saved.message : saved;
+export async function daily(dir: string, get: Get, now: Date, store: Store | null, noteFile?: string): Promise<string> {
+  const saved = await collect(dir, get, now, noteFile).catch((e: Error) => e), said = saved instanceof Error ? saved.message : saved;
   let copied = "";
   if (store) {
     const lines = await storePictures(dir, store, false).catch((e: Error) => { throw new Error(`${said}, but not copied: ${e.message}`); });
@@ -63,7 +64,7 @@ async function main() {
   try { process.loadEnvFile(path.join(root, ".env")); } catch { /* no .env file */ }
   const store = openStore(process.env);
   for (let attempt = 1; attempt <= 4; attempt++) {
-    const result = await daily(path.join(root, "pictures"), download, new Date(), store).catch((e: Error) => e);
+    const result = await daily(path.join(root, "pictures"), download, new Date(), store, path.join(root, "data", "checked.json")).catch((e: Error) => e);
     const line = `${new Date().toISOString()} ${result instanceof Error ? `FAILED (try ${attempt} of 4): ${result.message}` : result}`;
     console.log(line);
     await fs.appendFile(path.join(root, "data", "collect.log"), line + "\n");
