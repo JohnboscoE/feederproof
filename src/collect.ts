@@ -50,8 +50,9 @@ export async function daily(dir: string, get: Get, now: Date, store: Store | nul
   return said + copied;
 }
 
+/** EEDC's site can be slow: on 2 January 2027 its 829 KB picture needed about two minutes. */
 const download: Get = async (url) => {
-  const res = await fetch(url, { signal: AbortSignal.timeout(90_000) });
+  const res = await fetch(url, { signal: AbortSignal.timeout(300_000) });
   if (!res.ok) throw new Error(`EEDC's site answered ${res.status}`);
   return Buffer.from(await res.arrayBuffer());
 };
