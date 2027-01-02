@@ -30,11 +30,11 @@ It repeats only what EEDC published. It never guesses a missing day, and never c
 
 Evidence about a powerful company shouldn't depend on one other company. Each subnet does a job the product needs:
 
-| Subnet | Job | State on 28 December 2026 |
+| Subnet | Job | State on 2 January 2027 |
 |---|---|---|
 | Hippius (75) | Keeps each original picture after EEDC replaces it | Working on the live site |
 | Chutes (64) | Runs the vision model that reads the picture | Built, no real run yet |
-| Numinous (6) | Forecasts whether a short run will continue tomorrow | Built, no real run yet. Its model could not be reached on 28 December |
+| Numinous (6) | Forecasts whether a short run will continue tomorrow | Built, no real run yet. Its model could not be reached on 28 December or 2 January |
 
 ## Why it is different
 
