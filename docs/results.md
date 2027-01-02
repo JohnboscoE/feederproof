@@ -13,6 +13,7 @@ Every run on a picture that has an answer key, good or bad.
 | 2026-12-26 | Offline OCR only, after a voting fix | none | 22 December, EEDC's original PNG | not run | 651 of 675 | 24 | 0 | free |
 | 2026-12-26 | Offline OCR only, after a voting fix | none | 22 December | not run | 587 of 675 | 88 | 0 | free |
 | 2026-12-26 | `gemma-4-31b-it` | Google AI Studio | 22 December, EEDC's original PNG | not finished: 1 of 9 parts, after 12 tries stopped by "high demand" answers and dropped connections | none | none | none | free |
+| 2027-01-02 | `gemma-4-31b-it`, the 26 December run finished | Google AI Studio | 22 December, EEDC's original PNG | 675 of 675 | 674 of 675 | 1 | 0 | free |
 
 Notes on 23 December:
 
@@ -26,6 +27,8 @@ Notes on 26 December:
 - On the original, OCR accepted 1.76 for GRA OWERRI 11KV (row 131). The picture says 7.76, so the answer key is right. Two tries had read 1.76 and one had read 7.76.
 - The fix: two matching tries are now enough only when no other try disagrees. Otherwise it takes three. This also holds one more figure on the screenshot, where the score went from 588 to 587.
 - The 23 December vision run was scored before this fix. Its table still holds the older OCR readings.
+
+Note on 2 January: the nine replies were collected between 26 December and 2 January, because the service was often busy. The held figure is the average for MARYLAND 11KV (row 104). The model read 7.24 and OCR read 1.24.
 
 ## Evidence store
 

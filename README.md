@@ -38,7 +38,7 @@ Every scored run is listed in [docs/results.md](docs/results.md).
 | Finding the table: 135 rows, all 135 colours match | Works on the 22 December picture, both as a phone screenshot and as EEDC's original file |
 | Offline OCR | 651 of 675 figures right, 24 held, 0 wrong, on EEDC's original 22 December file. On a phone screenshot of it: 587 right, 88 held, 0 wrong |
 | Rule check | Works, tested on real Ikeja Electric and EEDC figures |
-| Vision model step | 675 of 675 figures right with `gemma-4-31b-it` on Google AI Studio, on the 22 December picture. This was a free test, not on a Bittensor subnet |
+| Vision model step | On EEDC's original 22 December file, `gemma-4-31b-it` on Google AI Studio read 675 of 675 figures right. After the check against OCR, 674 were accepted, 1 was held and 0 were wrong. This was a free test, not on a Bittensor subnet |
 | Chutes (subnet 64) as the reader | Not yet run |
 | Joining several pictures | Built. It holds any day the pictures disagree on, and checks new days against the rise in the month's total. Tested with made-up tables, because only one day's picture has been saved so far |
 | Forecast (Numinous, subnet 6) | Built, and tested only against a pretend server. No real forecast has been made yet |
